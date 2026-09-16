@@ -8,6 +8,12 @@ namespace QuestFilterMod.RandomQuests
 {
     public partial class Generator
     {
+        /// <summary>
+        /// Retrieves or creates a reward list for the specified status.
+        /// </summary>
+        /// <param name="quest">Quest to get rewards for.</param>
+        /// <param name="status">Reward status ("Started", "Success", or "Fail").</param>
+        /// <returns>The reward list for the given status.</returns>
         private List<Reward> GetOrCreateRewardList(Quest quest, string status)
         {
             if (quest.Rewards == null)
@@ -17,6 +23,10 @@ namespace QuestFilterMod.RandomQuests
                 ? list
                 : (quest.Rewards[status] = new List<Reward>());
         }
+        /// <summary>
+        /// Adds an experience reward to the quest's "Success" rewards.
+        /// </summary>
+        /// <param name="quest">Quest to add the reward to.</param>
         private void AddExperienceReward(Quest quest)
         {
             var range = ConfigRandom.ExperienceRewardRange;
@@ -33,6 +43,10 @@ namespace QuestFilterMod.RandomQuests
                 Unknown = ConfigRandom.ExperienceRewardRange.Unknown
             });
         }
+        /// <summary>
+        /// Adds a money reward to the quest's "Success" rewards.
+        /// </summary>
+        /// <param name="quest">Quest to add the reward to.</param>
         private void AddMoneyReward(Quest quest)
         {
             if (!ConfigRandom.RewardMoney.Enabled || string.IsNullOrEmpty(ConfigRandom.RewardMoney.Tpl)) return;
@@ -40,6 +54,10 @@ namespace QuestFilterMod.RandomQuests
             int amount = GenerateRandomAmount(ConfigRandom.RewardMoney.Min, ConfigRandom.RewardMoney.Max, ConfigRandom.RewardMoney.Step);
             AddItemReward(quest, ConfigRandom.RewardMoney.Tpl, amount, "RUB");
         }
+        /// <summary>
+        /// Adds random item rewards to the quest's "Success" rewards, filtered by price range and parent category weights.
+        /// </summary>
+        /// <param name="quest">Quest to add the rewards to.</param>
         private void AddRandomItemRewards(Quest quest)
         {
             if (!ConfigRandom.RewardItems.Enabled || !ConfigRandom.RewardItems.Parents.Any()) return;
@@ -142,6 +160,10 @@ namespace QuestFilterMod.RandomQuests
                 AddItemReward(quest, selectedTpl, 1, name);
             }
         }
+        /// <summary>
+        /// Selects a random special item from the configured delivery item list.
+        /// </summary>
+        /// <returns>A MongoId of the selected item, or null if no items are available.</returns>
         private MongoId? GetRandomSpecialItem()
         {
             var allowedTpls = ConfigRandom.DeliveryQuest.ItemPlant;
@@ -178,6 +200,10 @@ namespace QuestFilterMod.RandomQuests
 
             return new MongoId(candidates[_random.Next(candidates.Count)]);
         }
+        /// <summary>
+        /// Adds a trader standing reward to the quest's "Success" rewards.
+        /// </summary>
+        /// <param name="quest">Quest to add the reward to.</param>
         private void AddTraderStandingReward(Quest quest)
         {
             if (!ConfigRandom.RewardTraderStanding.Enabled)
@@ -201,11 +227,26 @@ namespace QuestFilterMod.RandomQuests
                 AvailableInGameEditions = new HashSet<string>()
             });
         }
+        /// <summary>
+        /// Generates a random amount within a range, respecting the specified step.
+        /// </summary>
+        /// <param name="min">Minimum value.</param>
+        /// <param name="max">Maximum value.</param>
+        /// <param name="step">Step increment.</param>
+        /// <returns>A random value aligned to the step.</returns>
         private int GenerateRandomAmount(int min, int max, int step)
         {
             int range = (max - min) / step;
             return min + _random.Next(range + 1) * step;
         }
+        /// <summary>
+        /// Adds an item reward to the quest's specified reward status.
+        /// </summary>
+        /// <param name="quest">Quest to add the reward to.</param>
+        /// <param name="tpl">Item template ID.</param>
+        /// <param name="count">Number of items.</param>
+        /// <param name="name">Display name for the item.</param>
+        /// <param name="rewardType">Reward status ("Started", "Success", or "Fail").</param>
         private void AddItemReward(Quest quest, string tpl, int count, string name = "Item", string rewardType = "Success")
         {
             string itemId = Guid.NewGuid().ToString("N")[..24];
@@ -236,6 +277,10 @@ namespace QuestFilterMod.RandomQuests
 
             GetOrCreateRewardList(quest, "Success").Add(reward);
         }
+        /// <summary>
+        /// Adds skill rewards to the quest's "Success" rewards.
+        /// </summary>
+        /// <param name="quest">Quest to add the rewards to.</param>
         private void AddSkillReward(Quest quest)
         {
             if (!ConfigRandom.RewardSkills.Enabled)
@@ -269,6 +314,13 @@ namespace QuestFilterMod.RandomQuests
                 });
             }
         }
+        /// <summary>
+        /// Adds an item reward to the quest's "Started" rewards.
+        /// </summary>
+        /// <param name="quest">Quest to add the reward to.</param>
+        /// <param name="itemTpl">Item template ID.</param>
+        /// <param name="count">Number of items.</param>
+        /// <param name="idFactory">Function to generate unique item ID.</param>
         private void AddQuestStartedItemReward(Quest quest, string itemTpl, int count, Func<MongoId> idFactory)
         {
             var itemId = idFactory();
@@ -301,6 +353,14 @@ namespace QuestFilterMod.RandomQuests
                 Items = new List<Item> { item }
             });
         }
+        /// <summary>
+        /// Adds a preset weapon reward (with full loadout) to the quest's "Started" rewards.
+        /// Falls back to a basic item reward if no matching preset is found.
+        /// </summary>
+        /// <param name="quest">Quest to add the reward to.</param>
+        /// <param name="baseWeaponId">Base weapon template ID to find a matching preset.</param>
+        /// <param name="count">Number of items.</param>
+        /// <param name="idFactory">Function to generate unique item IDs.</param>
         private void AddQuestStartedPresetReward(Quest quest, string baseWeaponId, int count, Func<MongoId> idFactory)
         {
             var baseTpl = new MongoId(baseWeaponId);

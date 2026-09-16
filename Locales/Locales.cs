@@ -13,8 +13,8 @@ namespace QuestFilterMod.RandomQuests
         private static bool _localesLoaded = false;
 
         /// <summary>
-        /// Populates the provided locale dictionary with translated strings for the given quest.
-        /// Handles quest type, conditions, events, and descriptions with fallback to English.
+        /// Populates the provided locale dictionary with translated strings for a generated quest.
+        /// Handles quest type, conditions, events, descriptions, and item/target names with fallback to English.
         /// </summary>
         /// <param name="quest">The quest object to generate localized content for.</param>
         /// <param name="locales">Output dictionary mapping language codes to locale key-value pairs.</param>
@@ -298,8 +298,8 @@ namespace QuestFilterMod.RandomQuests
         }
 
         /// <summary>
-        /// Generates and adds quest-specific localized entries (e.g., {id} name, {id} description, {id} accept) for a given language.
-        /// Consolidates condition details (items, zones, time windows, etc.) into human-readable descriptions.
+        /// Generates and adds quest-specific localized entries (name, description, event messages) for a given language.
+        /// Consolidates condition details (items, zones, targets, time windows, weapons) into human-readable descriptions.
         /// </summary>
         /// <param name="lang">Target language code (e.g., "en", "ru").</param>
         /// <param name="quest">The quest being localized.</param>
@@ -483,7 +483,7 @@ namespace QuestFilterMod.RandomQuests
                 if (!locales.ContainsKey(lang)) locales[lang] = new();
                 locales[lang][key] = value;
 #if DEBUG
-                //_logger.Warning($"[QuestFilterMod][Locales] Localequest_complete added [lang={lang}] key=\"{key}\" → \"{value}\"");
+                //_logger.Warning($"[QuestFilterMod][Locales] Locale added [lang={lang}] key=\"{key}\" → \"{value}\"");
 #endif
             }
 
@@ -520,7 +520,8 @@ namespace QuestFilterMod.RandomQuests
 
         /// <summary>
         /// Loads JSON locale files from disk for all supported languages on first invocation.
-        /// Caches loaded dictionaries and logs missing/unreadable files.
+        /// Caches loaded dictionaries in <see cref="_loadedLocales"/> and logs missing or unreadable files.
+        /// Supported languages: en, ru, ch, cz, es-mx, es, fr, ge, hu, it, jp, kr, pl, po, ro, sk, tu.
         /// </summary>
         private void LoadLocales()
         {
@@ -621,12 +622,8 @@ namespace QuestFilterMod.RandomQuests
             // The key for item names in locale files typically follows the pattern "{ItemTpl}_Name"
             string nameKey = itemId + " Name";
 
-            /// <summary>
-            /// Helper local function to fetch the dictionary of localized strings for a specific language.
-            /// Handles the lazy loading mechanism present in SPT 4.x LocaleTable.
-            /// </summary>
-            /// <param name="languageCode">The language code (e.g., "en", "ru").</param>
-            /// <returns>A dictionary of localized strings, or null if the language is not found or fails to load.</returns>
+            // Helper local function to fetch the dictionary of localized strings for a specific language.
+            // Handles the lazy loading mechanism present in SPT 4.x LocaleTable.
             Dictionary<string, string> GetLocaleDict(string languageCode)
             {
                 if (_localeTable == null)

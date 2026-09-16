@@ -5,6 +5,9 @@ using SPTarkov.Server.Core.Models.Spt.Mod;
 
 namespace QuestFilterMod.RandomQuests
 {
+    /// <summary>
+    /// Handles quest registration into the game's quest database, including reward validation, locale registration, and error handling.
+    /// </summary>
     public partial class Generator
     {
         /// <summary>

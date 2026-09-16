@@ -8,6 +8,13 @@ namespace QuestFilterMod.RandomQuests
 {
     public partial class Generator
     {
+        /// <summary>
+        /// Creates a new quest with default properties (name, description, rewards, conditions) and applies custom build logic.
+        /// Validates that the quest has a non-empty location after building.
+        /// </summary>
+        /// <param name="type">Quest type category (used for logging).</param>
+        /// <param name="build">Action to customize quest properties after default initialization.</param>
+        /// <returns>The created quest, or null if location is empty.</returns>
         private Quest GenerateBaseQuest(string type, Action<Quest, Func<MongoId>> build)
         {
             var idFactory = new Func<MongoId>(() => new MongoId(Guid.NewGuid().ToString("N")[..24]));
@@ -100,6 +107,10 @@ namespace QuestFilterMod.RandomQuests
 
             return quest;
         }
+        /// <summary>
+        /// Adds all reward types (skill, experience, money, items, trader standing) to the quest.
+        /// </summary>
+        /// <param name="quest">Quest to add rewards to.</param>
         private void AddRewards(Quest quest)
         {
             AddSkillReward(quest);

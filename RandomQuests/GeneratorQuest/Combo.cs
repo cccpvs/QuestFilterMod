@@ -17,6 +17,10 @@ namespace QuestFilterMod.RandomQuests
 {
     public partial class Generator
     {
+        /// <summary>
+        /// Generates a multi-type combo quest combining multiple condition types (Exploration, Kills, Delivery/Beacon, Transfer) into a single quest.
+        /// </summary>
+        /// <returns>A populated Quest, or null if combo generation is disabled or no valid conditions can be generated.</returns>
         private Quest GenerateComboQuest()
         {      
             if (!ConfigRandom.QuestGeneration.Types.Combo) 
@@ -152,6 +156,12 @@ namespace QuestFilterMod.RandomQuests
             });
         }
 
+        /// <summary>
+        /// Retrieves a valid deploy target (item template, target point, plant time) for Delivery or Beacon quests.
+        /// </summary>
+        /// <param name="config">Deployment quest configuration.</param>
+        /// <param name="fixedLocId">Optional fixed location ID; if empty, a random allowed location is selected.</param>
+        /// <returns>A tuple of (itemTpl, targetPoint, plantTime) if found; otherwise null.</returns>
         private (string itemTpl, string targetPoint, int plantTime)? GetDeployTarget(DeployQuestConfig config, string fixedLocId)
         {
             if (!config.Locations.Any()) return null;
@@ -175,6 +185,11 @@ namespace QuestFilterMod.RandomQuests
             return null;
         }
 
+        /// <summary>
+        /// Selects a random valid item template for deployment from config or falls back to a random special item.
+        /// </summary>
+        /// <param name="config">Deployment quest configuration.</param>
+        /// <returns>A random item template string, or empty string if none available.</returns>
         private string GetRandomDeployItem(DeployQuestConfig config)
         {
             var itemTplList = config.ItemPlant.Any()
@@ -185,12 +200,22 @@ namespace QuestFilterMod.RandomQuests
             return validItems.Any() ? validItems.OrderBy(_ => _random.Next()).First() : "";
         }
 
+        /// <summary>
+        /// Selects a random allowed location ID from the configured list of available locations.
+        /// </summary>
+        /// <returns>A random location ID string, or empty string if no locations are allowed.</returns>
         private string GetRandomAllowedLocationId()
         {
             var locs = Location.GetAllowedLocations(ConfigRandom).ToList();
             return locs.Any() ? locs.OrderBy(_ => _random.Next()).First().LocationId : "";
         }
 
+        /// <summary>
+        /// Retrieves a list of allowed exploration targets (zone IDs) for a given location, based on config.
+        /// Filters out empty or null targets. (Duplicate of <see cref="FilterService.GetExplorationTargets(string)"/> — kept for partial class scope.)
+        /// </summary>
+        /// <param name="locId">Raw location ID.</param>
+        /// <returns>List of valid target zone strings, or empty list if none found.</returns>
         private List<string> GetExplorationTargets(string locId)
         {
             var allowed = Location.GetAllowedLocations(ConfigRandom).ToList();

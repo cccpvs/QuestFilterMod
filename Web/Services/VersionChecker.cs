@@ -5,7 +5,8 @@ using System.Text.Json.Serialization;
 namespace QuestFilterMod.Web.Services;
 
 /// <summary>
-/// Проверяет последнюю версию мода через GitHub Releases API.
+/// Checks for the latest mod version via the GitHub Releases API.
+/// Compares the current version against the latest release tag and returns update availability.
 /// </summary>
 public static class VersionChecker
 {
@@ -23,8 +24,11 @@ public static class VersionChecker
     }
 
     /// <summary>
-    /// Проверяет, есть ли новая версия. Возвращает (hasUpdate, latestVersion, tagName).
+    /// Checks if there is a new version available. Returns (hasUpdate, latestVersion, tagName, url, error).
     /// </summary>
+    /// <param name="currentVersion">The current mod version string.</param>
+    /// <param name="ct">Cancellation token.</param>
+    /// <returns>A tuple containing update status, latest version, tag name, URL, and any error message.</returns>
     public static async Task<(bool HasUpdate, string LatestVersion, string TagName, string Url, string Error)> CheckAsync(
         string currentVersion, CancellationToken ct = default)
     {
@@ -42,7 +46,7 @@ public static class VersionChecker
             if (string.IsNullOrWhiteSpace(latestVersion))
                 return (false, null, null, null, "Could not parse version from release");
 
-            // Парсим версии для сравнения
+            // Parse versions for comparison
             if (!TryParseVersion(currentVersion, out var current) || !TryParseVersion(latestVersion, out var latest))
                 return (false, latestVersion, release.TagName, release.HtmlUrl, "Version parse error");
 
@@ -64,7 +68,7 @@ public static class VersionChecker
     {
         try
         {
-            // Убираем всё кроме цифр и точек
+            // Remove everything except digits and dots
             var clean = new string(version.Where(c => char.IsDigit(c) || c == '.').ToArray());
             v = Version.Parse(clean);
             return true;

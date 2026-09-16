@@ -6,12 +6,11 @@ namespace QuestFilterMod.QuestFilter
 {
     public partial class FilterService
     {
-        // <summary>
+        /// <summary>
         /// Ensures that a quest has reward entries for "Started", "Success", and "Fail" statuses.
         /// Initializes empty reward lists if missing.
         /// </summary>
         /// <param name="quest">Quest to inspect and augment.</param>
-
         private void EnsureRewardStatuses(Quest quest)
         {
             if (quest.Rewards == null)
@@ -30,12 +29,13 @@ namespace QuestFilterMod.QuestFilter
         }
 
         /// <summary>
-        /// Overrides the quest’s assigned trader with a random one from the configured list.
+        /// Overrides the quest's assigned trader with a random one from the configured list.
         /// Does nothing if no trader IDs are specified in config.
         /// </summary>
         /// <param name="quest">Quest to modify.</param>
         /// <param name="config">Configuration containing allowed trader IDs.</param>
         /// <param name="random">Random instance for selection.</param>
+
 
         private void ModifyQuestTrader(Quest quest, ModelConfig config, Random random)
         {
@@ -53,7 +53,7 @@ namespace QuestFilterMod.QuestFilter
         /// Removes all start conditions (AvailableForStart) from the quest, if enabled in config and not part of a linked chain.
         /// </summary>
         /// <param name="quest">Quest to modify.</param>
-        /// <param name="config">Configuration flag for removal.</param>
+        /// <param name="config">Configuration containing removal settings (<see cref="ModelConfig.RemoveStartConditionsQuest"/>) and linked quest flag.</param>
         private void RemoveStartConditions(Quest quest, ModelConfig config)
         {
             if (config.RemoveStartConditionsQuest && quest.Conditions?.AvailableForStart != null && !config.LinkedQuest.Enable)
@@ -127,7 +127,7 @@ namespace QuestFilterMod.QuestFilter
         /// After modification, re-loads and registers localized descriptions for the quest.
         /// </summary>
         /// <param name="quest">Quest to modify.</param>
-        /// <param name="config">Configuration specifying number of conditions to add.</param>
+        /// <param name="config">Configuration containing condition count range (<see cref="ModelConfig.ModifyBaseQuest"/>) and generation settings.</param>
         /// <param name="random">Random instance for condition selection and generation.</param>
 
         private void AddRandomFinishConditions(Quest quest, ModelConfig config, Random random)
@@ -169,11 +169,11 @@ namespace QuestFilterMod.QuestFilter
                 _logger.Info($"[QuestFilterMod][Modify] ✅ Added {count} random finish conditions to '{quest.Name}' ({quest.Id})");
         }
         /// <summary>
-        /// Checks whether a quest should be excluded based on its ProgressSource (e.g., "arena").
-        /// Used to filter out arena-specific quests when config.ExcludeArenaQuests is enabled.
+        /// Checks whether a quest should be excluded when <see cref="ModelConfig.ExcludeArenaQuests"/> is enabled and its <see cref="Quest.ProgressSource"/> is "arena".
+        /// Used to filter out arena-specific quests.
         /// </summary>
         /// <param name="quest">Quest to evaluate.</param>
-        /// <param name="config">Configuration flag for exclusion.</param>
+        /// <param name="config">Configuration containing the <see cref="ModelConfig.ExcludeArenaQuests"/> flag.</param>
         /// <returns>True if the quest should be excluded; otherwise false.</returns>
 
         private bool ShouldExcludeByProgressSource(Quest quest, ModelConfig config)
@@ -211,17 +211,14 @@ namespace QuestFilterMod.QuestFilter
             if (skipConfig == null)
                 return false;
 
-            if (skipConfig.Traider.ToList().Count > 0)
+            if (skipConfig.Traider.Any(t => t.ToString() == quest.TraderId))
             {
-                if (skipConfig.Traider.ToList().Contains(quest.TraderId))
-                {
-                    if (Plugin.Config.Debug)
-                        _logger.Info($"[QuestFilterMod][ShouldSkipQuest] ✓ Skipping: quest '{quest.Name}' ({quest.Id}) — trader '{quest.TraderId}' is in exclusion list.");
+                if (Plugin.Config.Debug)
+                    _logger.Info($"[QuestFilterMod][ShouldSkipQuest] ✓ Skipping: quest '{quest.Name}' ({quest.Id}) — trader '{quest.TraderId}' is in exclusion list.");
 
-                    return true;
-                }
+                return true;
             }
-            if (skipConfig.Types.ToList().Count > 0)
+            if (skipConfig.Types.Any())
             {
                 string questTypeStr = quest.Type.ToString(); 
                 if (skipConfig.Types.Any(t => t == questTypeStr))

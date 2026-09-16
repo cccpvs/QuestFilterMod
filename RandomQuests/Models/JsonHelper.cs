@@ -44,7 +44,7 @@ namespace QuestFilterMod.RandomQuests.Utils
         }
 
 
-        // <summary>
+        /// <summary>
         /// Serializes an object to a formatted JSON string using custom options (indented, null-ignored).
         /// Falls back to error message on serialization failure.
         /// </summary>

@@ -167,14 +167,14 @@ namespace QuestFilterMod.RandomQuests
         }
 
         /// <summary>
-        /// (Private) Creates a Level-based requirement condition (e.g., "minLevel >= X").
+        /// Creates a Level-based requirement condition (e.g., "minLevel >= X").
         /// Used for start conditions or internal checks.
         /// </summary>
         /// <param name="minLevel">Minimum required level.</param>
         /// <param name="Index">Condition index.</param>
         /// <param name="idFactory">Function generating unique ID.</param>
         /// <returns>QuestCondition with Level type.</returns>
-        private QuestCondition ConditionRequiredLevel(int minLevel, int Index,Func<MongoId> idFactory)
+        private QuestCondition ConditionRequiredLevel(int minLevel, int Index, Func<MongoId> idFactory)
         {
             return new QuestCondition
             {
@@ -300,7 +300,7 @@ namespace QuestFilterMod.RandomQuests
         }
 
         /// <summary>
-        /// (Private) Creates an ExitStatus condition requiring player to survive or transit.
+        /// Creates an ExitStatus condition requiring player to survive or transit.
         /// Used for completion tracking.
         /// </summary>
         /// <param name="idFactory">Function generating unique ID.</param>

@@ -23,6 +23,9 @@ namespace QuestFilterMod.RandomQuests
         private readonly TemplateTable _templateTable;
         private readonly GlobalTable _globalTable;
         private readonly Random _random = new();
+        /// <summary>
+        /// Loaded random quest configuration.
+        /// </summary>
         public readonly QuestConfig ConfigRandom;
         /// <summary>
         /// Service for accessing location data (maps, triggers, etc.).
@@ -37,8 +40,14 @@ namespace QuestFilterMod.RandomQuests
         /// Used during a single generation session to ensure variety.
         /// </summary>
         private readonly UniqueQuestTracker _tracker = new();
+        /// <summary>
+        /// Service for handling custom quests.
+        /// </summary>
         private readonly CustomQuestService _customQuestService;
         private bool _hasExhaustedAllOptions = false;
+        /// <summary>
+        /// Server responsible for saving player profiles.
+        /// </summary>
         private readonly SaveServer _saveServer;
 
         /// <summary>
@@ -82,7 +91,7 @@ namespace QuestFilterMod.RandomQuests
         /// Initializes the quest generator by loading configuration and dependencies.
         /// </summary>
         /// <param name="logger">Logger instance.</param>
-        /// <param name="templateTable">Database table containing quests, items, and location services.</param>
+        /// <param name="templateTable">Database table containing quests, items, and other template data.</param>
         /// <param name="databaseServer">Global database server instance.</param>
         /// <param name="customQuestService">Service for handling custom quests.</param>
         /// <param name="saveServer">Server responsible for saving player profiles.</param>

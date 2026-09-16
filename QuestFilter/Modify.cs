@@ -9,14 +9,12 @@ namespace QuestFilterMod.QuestFilter
     public partial class FilterService
     {
         /// <summary>
-        /// Builds and applies a branching quest chain by linking start → finish quests via intermediate conditions.
+        /// Applies in-place modifications to selected quests: ensures reward statuses, modifies trader, removes start/finish conditions, and adds random conditions.
+        /// Skips modification for random-generated quests (tracked via <see cref="FilterService._randomQuestIds"/>).
         /// </summary>
-        /// <param name="originalQuestList">Current list of selected quests (modified in-place).</param>
-        /// <param name="questDatabase">Full quest dictionary.</param>
-        /// <param name="Config">Filter configuration.</param>
-        /// <param name="startQuest">Starting quest of the chain.</param>
-        /// <param name="finishMin">Minimum number of finish quests to generate.</param>
-        /// <param name="finishMax">Maximum number of finish quests to generate.</param>
+        /// <param name="OriginalQuestList">List of selected quests to modify.</param>
+        /// <param name="config">Filter configuration controlling which modifications to apply.</param>
+        /// <param name="random">Random instance for condition generation.</param>
         private void ModifyQuests(List<Quest> OriginalQuestList, ModelConfig config, Random random)
         {
             var selectedIds = OriginalQuestList.Select(q => q.Id).ToHashSet();

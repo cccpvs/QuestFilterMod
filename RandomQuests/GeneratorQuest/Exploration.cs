@@ -8,6 +8,11 @@ namespace QuestFilterMod.RandomQuests
 {
     public partial class Generator
     {
+        /// <summary>
+        /// Generates an exploration quest that requires visiting a specific zone on a map.
+        /// Optionally includes a survival condition if <see cref="ExplorationQuestConfig.Survive"/> is enabled.
+        /// </summary>
+        /// <returns>A populated Quest of type <see cref="QuestTypeEnum.Discover"/>, or null if no valid exploration points are available.</returns>
         private Quest GenerateExplorationQuest()
         {
             var allowed = Location.GetAllowedLocations(ConfigRandom).ToList();

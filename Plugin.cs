@@ -16,11 +16,14 @@ using Microsoft.AspNetCore.Builder;
 using System.Reflection;
 using System.Text.Json;
 
-[assembly: AssemblyVersion("1.0.6.0")]
-[assembly: AssemblyFileVersion("1.0.6.0")]
-[assembly: AssemblyInformationalVersion("1.0.6")]
-[assembly: AssemblyTitle("QuestFilterMod Mod SPT ~4.1.5")]
+
+
+[assembly: AssemblyVersion(QuestFilterMod.MyModMetadata.AssemblyVersionString)]
+[assembly: AssemblyFileVersion(QuestFilterMod.MyModMetadata.AssemblyVersionString)]
+[assembly: AssemblyInformationalVersion(QuestFilterMod.MyModMetadata.VersionString)]
+[assembly: AssemblyTitle($"QuestFilterMod Mod SPT {QuestFilterMod.MyModMetadata.SptVersionString}")]
 [assembly: AssemblyProduct("QuestFilterMod")]
+[assembly: AssemblyCopyright(QuestFilterMod.MyModMetadata.CopyrightString)]
 
 namespace QuestFilterMod;
 
@@ -72,16 +75,32 @@ public class Plugin : IOnUpdate
     private bool _loggedWaitingTables = false;
     private bool _loggedWaitingQuests = false;
     private bool _loggedWaitingLocations = false;
+    private bool _loggedDisabled = false;
 
     public async Task<bool> OnUpdateAsync(long secondsSinceLastRun, CancellationToken cancellationToken)
     {
 
         try
         {
-            if (_applied) return true;
-
             LoadConfig();
 
+            if (Config is null || !Config.Enabled)
+            {
+                if (Config is not null && !Config.Enabled && !_loggedDisabled)
+                {
+                    _logger.Warning($"-----------------------------------------------------------------------------");
+                    _logger.Warning($"{"QuestFilterMod Disabled ⛔",-43}");
+                    _logger.Warning($"-----------------------------------------------------------------------------");
+                    _loggedDisabled = true;
+                }
+                return true;
+            }
+
+            if (_applied) return true;
+
+            _logger.Warning($"-----------------------------------------------------------------------------");
+            _logger.Warning($"{"QuestFilterMod Starting 🚀 Wait...",-43}");
+            _logger.Warning($"-----------------------------------------------------------------------------");
 
             var tables = _templateTable;
             if (tables == null)
@@ -254,9 +273,6 @@ public class Plugin : IOnUpdate
             var json = File.ReadAllText(ConfigPath);
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
             Config = JsonSerializer.Deserialize<ModelConfig>(json, options) ?? new ModelConfig();
-            _logger.Warning($"-----------------------------------------------------------------------------");
-            _logger.Warning($"{"QuestFilterMod Starting 🚀 Wait...",-43}");
-            _logger.Warning($"-----------------------------------------------------------------------------");
 
             if (Config.Debug)
             {

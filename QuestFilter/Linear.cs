@@ -11,14 +11,15 @@ namespace QuestFilterMod.QuestFilter
     public partial class FilterService
     {
         /// <summary>
-        /// (Expected) Builds and applies a branching quest chain by linking start → finish quests via intermediate conditions.
+        /// Builds and applies a branching quest chain by linking start → finish quests via intermediate conditions.
+        /// Each child quest gets a "Quest" start condition referencing its parent(s) with <see cref="QuestStatusEnum.Success"/> status.
         /// </summary>
-        /// <param name="originalQuestList">Current list of selected quests (modified in-place).</param>
-        /// <param name="questDatabase">Full quest dictionary.</param>
-        /// <param name="Config">Filter configuration.</param>
-        /// <param name="startQuest">Starting quest of the chain.</param>
-        /// <param name="finishMin">Minimum number of finish quests to generate.</param>
-        /// <param name="finishMax">Maximum number of finish quests to generate.</param>
+        /// <param name="selectedQuests">List of selected quests to form the chain from (modified in-place).</param>
+        /// <param name="quests">Full quest database dictionary.</param>
+        /// <param name="config">Filter configuration containing debug flag.</param>
+        /// <param name="startQuest">Number of initial quests that serve as chain starters.</param>
+        /// <param name="finishQuestMin">Minimum number of child quests per parent.</param>
+        /// <param name="finishQuestMax">Maximum number of child quests per parent.</param>
         private void ApplyBranchingQuestChain(
         List<Quest> selectedQuests,
         Dictionary<MongoId, Quest> quests,
@@ -108,18 +109,18 @@ namespace QuestFilterMod.QuestFilter
         }
 
         /// <summary>
-        /// (Expected) Generates and configures a random linked quest chain (start → mid → end).
-        /// Returns identifiers and bounds for finish quests.
+        /// Resolves the number of start quests and the range for finish quests from config.
+        /// Swaps min/max if they are inverted.
         /// </summary>
-        /// <param name="Config">Linked quest config (enabled, chain length, constraints).</param>
-        /// <returns>Tuple of (startQuestId, minFinishQuests, maxFinishQuests).</returns>
+        /// <param name="config">Linked quest configuration with start quest and finish quest ranges.</param>
+        /// <returns>Tuple of (startQuest count, min finish quests, max finish quests).</returns>
 
         private (int startQuest, int finishMin, int finishMax) ResolveRandomLinkedQuest(QuestFilterLinkedQuest config)
         {
-            var startMin = config.StartQuest.Length > 0 ? config.StartQuest[0] : 1;
-            var startMax = config.StartQuest.Length > 1 ? config.StartQuest[1] : startMin;
-            var finishMin = config.QuestFinish.Length > 0 ? config.QuestFinish[0] : 1;
-            var finishMax = config.QuestFinish.Length > 1 ? config.QuestFinish[1] : finishMin;
+            var startMin = config.StartQuest?.Length > 0 ? config.StartQuest[0] : 1;
+            var startMax = config.StartQuest?.Length > 1 ? config.StartQuest[1] : startMin;
+            var finishMin = config.QuestFinish?.Length > 0 ? config.QuestFinish[0] : 1;
+            var finishMax = config.QuestFinish?.Length > 1 ? config.QuestFinish[1] : finishMin;
 
             if (startMin > startMax) (startMin, startMax) = (startMax, startMin);
             if (finishMin > finishMax) (finishMin, finishMax) = (finishMax, finishMin);

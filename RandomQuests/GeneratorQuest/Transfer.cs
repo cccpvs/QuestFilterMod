@@ -8,6 +8,11 @@ namespace QuestFilterMod.RandomQuests
 
     public partial class Generator
     {
+        /// <summary>
+        /// Generates a transfer (handover) quest that requires finding and handing over a specific number of items.
+        /// Each item requires both a "FindItem" and "HandoverItem" condition.
+        /// </summary>
+        /// <returns>A populated Quest of type <see cref="QuestTypeEnum.PickUp"/>, or null if generation fails after 20 attempts.</returns>
         private Quest GenerateTransferQuest()
         {
             var cfg = ConfigRandom.TransferQuest;

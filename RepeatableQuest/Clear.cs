@@ -9,6 +9,10 @@ using SPTarkov.Server.Core.Models.Spt.Tables;
 namespace QuestFilterMod.RepeatableQuestCleaner
 {
 
+    /// <summary>
+    /// Utility class for managing and clearing repeatable quest templates and samples.
+    /// Used primarily in DEBUG builds for testing and initialization.
+    /// </summary>
     public class Clear
     {
         private readonly ISptLogger<Plugin> _logger;
@@ -22,6 +26,10 @@ namespace QuestFilterMod.RepeatableQuestCleaner
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
             _templateTable = databaseService ?? throw new ArgumentNullException(nameof(databaseService));
         }
+        /// <summary>
+        /// Sets the repeatable quest database instance and initializes it if in DEBUG mode.
+        /// </summary>
+        /// <param name="database">The repeatable quest database to manage.</param>
         public void SetQuestDatabase(RepeatableQuestDatabase database)
         {
             _questDatabase = database ?? throw new ArgumentNullException(nameof(database));
@@ -32,6 +40,10 @@ namespace QuestFilterMod.RepeatableQuestCleaner
 #endif
         }
 #if DEBUG
+        /// <summary>
+        /// Ensures the quest database is initialized with default templates if not already set.
+        /// </summary>
+        /// <returns>The initialized quest database.</returns>
         public RepeatableQuestDatabase EnsureInitializedDatabase()
         {
             _questDatabase ??= new RepeatableQuestDatabase
@@ -50,7 +62,14 @@ namespace QuestFilterMod.RepeatableQuestCleaner
         }
 #endif
 #if DEBUG
+        /// <summary>
+        /// Gets the current repeatable quest database instance.
+        /// </summary>
+        /// <returns>The quest database, or null if not set.</returns>
         public RepeatableQuestDatabase GetQuestDatabase() => _questDatabase;
+        /// <summary>
+        /// Clears all sample quests from the database.
+        /// </summary>
         public void ClearAllQuests()
         {
             var db = EnsureInitializedDatabase(); 
@@ -63,6 +82,9 @@ namespace QuestFilterMod.RepeatableQuestCleaner
         }
 #endif
 #if DEBUG
+        /// <summary>
+        /// Clears and replaces all repeatable quest templates with fresh placeholders.
+        /// </summary>
         public void ClearAllTemplates()
         {
             _questDatabase ??= new RepeatableQuestDatabase();
@@ -80,6 +102,11 @@ namespace QuestFilterMod.RepeatableQuestCleaner
         }
 #endif
 #if DEBUG
+        /// <summary>
+        /// Creates a placeholder quest template for the specified type.
+        /// </summary>
+        /// <param name="type">Quest type for the template.</param>
+        /// <returns>A new RepeatableQuest with default placeholder values.</returns>
         private static RepeatableQuest CreateQuestTemplate(QuestTypeEnum type)
         {
             return new RepeatableQuest

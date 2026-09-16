@@ -22,18 +22,7 @@
                     <MudIcon Icon="@Icons.Material.Filled.FilterList" Color="Color.Warning" Size="Size.Large" />
                     <div>
                         <MudText Typo="Typo.h5" Class="spt-title">QuestFilterMod Settings</MudText>
-                        <MudText Typo="Typo.caption" Class="spt-muted">
-                            @if (_config.Enabled)
-                            {
-                                <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Outlined">Active</MudChip>
-                                @(" Editing ")
-                            }
-                            else
-                            {
-                                <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Outlined">Disabled</MudChip>
-                                @(" Editing — enable to activate filters ")
-                            }
-                        </MudText>
+                        <MudText Typo="Typo.caption" Class="spt-muted">Config.json</MudText>
                     </div>
                 </MudStack>
                 <MudStack Row AlignItems="AlignItems.Center" Spacing="2">
@@ -62,7 +51,6 @@
                 </MudStack>
 
                 <MudDivider Class="mb-4" />
-
                 <MudGrid>
                     <MudItem xs="12" md="6">
                         <MudSwitch @bind-Value="_config.Debug" Label="Debug Mode" Color="Color.Secondary" />
@@ -109,19 +97,17 @@
                     </MudButton>
                 </MudStack>
                 <MudText Typo="Typo.caption" Class="spt-muted mt-2">Trader ID whose quests will be filtered</MudText>
-                <MudText Typo="Typo.caption" Class="spt-muted mt-2">
-                    <ul class="list-unstyled">
-                        <li><code>54cb50c76803fa8b248b4571</code> — Prapor</li>
-                        <li><code>54cb57776803fa99248b456e</code> — Therapist</li>
-                        <li><code>579dc571d53a0658a154fbec</code> — Fence</li>
-                        <li><code>58330581ace78e27b8b10cee</code> — Skier</li>
-                        <li><code>5935c25fb3acc3127c3d8cd9</code> — Peacekeeper</li>
-                        <li><code>5a7c2eca46aef81a7ca2145d</code> — Mechanic</li>
-                        <li><code>5ac3b934156ae10c4430e83c</code> — Ragman</li>
-                        <li><code>5c0647fdd443bc2504c2d371</code> — Jaeger</li>
-                        <li><code>6617beeaa9cfa777ca915b7c</code> — Ref</li>
-                    </ul>
-                </MudText>
+                <div class="qfm-ref-chips mt-3">
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetTraderId("54cb50c76803fa8b248b4571"))">Prapor</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetTraderId("54cb57776803fa99248b456e"))">Therapist</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetTraderId("579dc571d53a0658a154fbec"))">Fence</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetTraderId("58330581ace78e27b8b10cee"))">Skier</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetTraderId("5935c25fb3acc3127c3d8cd9"))">Peacekeeper</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetTraderId("5a7c2eca46aef81a7ca2145d"))">Mechanic</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetTraderId("5ac3b934156ae10c4430e83c"))">Ragman</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetTraderId("5c0647fdd443bc2504c2d371"))">Jaeger</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetTraderId("6617beeaa9cfa777ca915b7c"))">Ref</MudChip>
+                </div>
             </MudPaper>
 
             <!-- FILTER TYPES -->
@@ -149,22 +135,20 @@
                                 <MudIcon Icon="@Icons.Material.Outlined.Add" />
                             </MudButton>
                         </MudStack>
-                        <MudText Typo="Typo.caption" Class="spt-muted mt-2">
-                            <ul class="list-unstyled">
-                                <li><code>Completion</code></li>
-                                <li><code>Discover</code></li>
-                                <li><code>Elimination</code></li>
-                                <li><code>Experience</code></li>
-                                <li><code>Exploration</code></li>
-                                <li><code>Loyalty</code></li>
-                                <li><code>Merchant</code></li>
-                                <li><code>Multi</code></li>
-                                <li><code>PickUp</code></li>
-                                <li><code>Skill</code></li>
-                                <li><code>Standing</code></li>
-                                <li><code>WeaponAssembly</code></li>
-                            </ul>
-                        </MudText>
+                        <div class="qfm-ref-chips mt-3">
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("Completion"))">Completion</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("Discover"))">Discover</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("Elimination"))">Elimination</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("Experience"))">Experience</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("Exploration"))">Exploration</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("Loyalty"))">Loyalty</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("Merchant"))">Merchant</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("Multi"))">Multi</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("PickUp"))">PickUp</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("Skill"))">Skill</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("Standing"))">Standing</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetQuestType("WeaponAssembly"))">WeaponAssembly</MudChip>
+                        </div>
                     </MudItem>
                     <MudItem xs="12" md="6">
                         <MudText Typo="Typo.subtitle1" Class="mb-2">Remove Finish Condition Types</MudText>
@@ -183,28 +167,26 @@
                                 <MudIcon Icon="@Icons.Material.Outlined.Add" />
                             </MudButton>
                         </MudStack>
-                        <MudText Typo="Typo.caption" Class="spt-muted mt-2">
-                            <ul class="list-unstyled">
-                                <li><code>FindItem</code></li>
-                                <li><code>GlobalVariableValue</code></li>
-                                <li><code>HandoverItem</code></li>
-                                <li><code>HideoutArea</code></li>
-                                <li><code>LeaveItemAtLocation</code></li>
-                                <li><code>PlaceBeacon</code></li>
-                                <li><code>Quest</code></li>
-                                <li><code>SellItemToTrader</code></li>
-                                <li><code>Skill</code></li>
-                                <li><code>TraderLoyalty</code></li>
-                                <li><code>TraderStanding</code></li>
-                                <li><code>VisitPlace</code></li>
-                                <li><code>WeaponAssembly</code></li>
-                                <li><code>Completion</code></li>
-                                <li><code>Discover</code></li>
-                                <li><code>Elimination</code></li>
-                                <li><code>Experience</code></li>
-                                <li><code>Exploration</code></li>
-                            </ul>
-                        </MudText>
+                        <div class="qfm-ref-chips mt-3">
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("FindItem"))">FindItem</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("GlobalVariableValue"))">GlobalVariableValue</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("HandoverItem"))">HandoverItem</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("HideoutArea"))">HideoutArea</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("LeaveItemAtLocation"))">LeaveItemAtLocation</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("PlaceBeacon"))">PlaceBeacon</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("Quest"))">Quest</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("SellItemToTrader"))">SellItemToTrader</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("Skill"))">Skill</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("TraderLoyalty"))">TraderLoyalty</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("TraderStanding"))">TraderStanding</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("VisitPlace"))">VisitPlace</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("WeaponAssembly"))">WeaponAssembly</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("Completion"))">Completion</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("Discover"))">Discover</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("Elimination"))">Elimination</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("Experience"))">Experience</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetFinishConditionType("Exploration"))">Exploration</MudChip>
+                        </div>
                     </MudItem>
                 </MudGrid>
             </MudPaper>
@@ -358,15 +340,14 @@
                                         <MudIcon Icon="@Icons.Material.Outlined.Add" />
                                     </MudButton>
                                 </MudStack>
-                                <MudText Typo="Typo.caption" Class="spt-muted mt-2">
-                                    <ul class="list-unstyled">
-                                        <li><code>Exploration</code></li>
-                                        <li><code>Delivery</code></li>
-                                        <li><code>Beacon</code></li>
-                                        <li><code>Kills</code></li>
-                                        <li><code>Transfer</code></li>
-                                    </ul>
-                                </MudText>
+                                <MudText Typo="Typo.caption" Class="spt-muted mt-2">Quest types to modify</MudText>
+                                <div class="qfm-ref-chips mt-3">
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetModifyType("Exploration"))">Exploration</MudChip>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetModifyType("Delivery"))">Delivery</MudChip>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetModifyType("Beacon"))">Beacon</MudChip>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetModifyType("Kills"))">Kills</MudChip>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetModifyType("Transfer"))">Transfer</MudChip>
+                                </div>
                             </MudItem>
                             <MudItem xs="12" md="6">
                                 <MudTextField @bind-Value="_countCondText"
@@ -407,30 +388,28 @@
                                     <MudIcon Icon="@Icons.Material.Outlined.Add" />
                                 </MudButton>
                             </MudStack>
-                            <MudText Typo="Typo.caption" Class="spt-muted mt-2">
-                                <ul class="list-unstyled">
-                                    <li><code>54cb50c76803fa8b248b4571</code> — Prapor</li>
-                                    <li><code>54cb57776803fa99248b456e</code> — Therapist</li>
-                                    <li><code>579dc571d53a0658a154fbec</code> — Fence</li>
-                                    <li><code>58330581ace78e27b8b10cee</code> — Skier</li>
-                                    <li><code>5935c25fb3acc3127c3d8cd9</code> — Peacekeeper</li>
-                                    <li><code>5a7c2eca46aef81a7ca2145d</code> — Mechanic</li>
-                                    <li><code>5ac3b934156ae10c4430e83c</code> — Ragman</li>
-                                    <li><code>5c0647fdd443bc2504c2d371</code> — Jaeger</li>
-                                    <li><code>6617beeaa9cfa777ca915b7c</code> — Ref</li>
-                                </ul>
-                            </MudText>
+                            <div class="qfm-ref-chips mt-3">
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipTrader("54cb50c76803fa8b248b4571"))">Prapor</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipTrader("54cb57776803fa99248b456e"))">Therapist</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipTrader("579dc571d53a0658a154fbec"))">Fence</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipTrader("58330581ace78e27b8b10cee"))">Skier</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipTrader("5935c25fb3acc3127c3d8cd9"))">Peacekeeper</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipTrader("5a7c2eca46aef81a7ca2145d"))">Mechanic</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipTrader("5ac3b934156ae10c4430e83c"))">Ragman</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipTrader("5c0647fdd443bc2504c2d371"))">Jaeger</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipTrader("6617beeaa9cfa777ca915b7c"))">Ref</MudChip>
+                            </div>
                         </MudItem>
                         <MudItem xs="12" md="6">
                             <MudText Typo="Typo.subtitle1" Class="mb-2">Quest Types to Skip</MudText>
-                            <div class="chips">
+                            <div class="chips"> 
                                 @foreach (var type in _config.SkipQuest.Types)
                                 {
                                     <MudChip T="string" Color="Color.Default" OnClose="() => RemoveSkipType(type)">
                                         @type
                                     </MudChip>
                                 }
-                            </div>
+                            </div> 
                             <MudStack Row Spacing="2">
                                 <MudTextField T="string" @bind-Value="_newSkipType" Variant="Variant.Outlined"
                                               Placeholder="Add type" Dense="true" />
@@ -438,22 +417,20 @@
                                     <MudIcon Icon="@Icons.Material.Outlined.Add" />
                                 </MudButton>
                             </MudStack>
-                            <MudText Typo="Typo.caption" Class="spt-muted mt-2">
-                                <ul class="list-unstyled">
-                                    <li><code>Completion</code></li>
-                                    <li><code>Discover</code></li>
-                                    <li><code>Elimination</code></li>
-                                    <li><code>Experience</code></li>
-                                    <li><code>Exploration</code></li>
-                                    <li><code>Loyalty</code></li>
-                                    <li><code>Merchant</code></li>
-                                    <li><code>Multi</code></li>
-                                    <li><code>PickUp</code></li>
-                                    <li><code>Skill</code></li>
-                                    <li><code>Standing</code></li>
-                                    <li><code>WeaponAssembly</code></li>
-                                </ul>
-                            </MudText>
+                            <div class="qfm-ref-chips mt-3">
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("Completion"))">Completion</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("Discover"))">Discover</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("Elimination"))">Elimination</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("Experience"))">Experience</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("Exploration"))">Exploration</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("Loyalty"))">Loyalty</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("Merchant"))">Merchant</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("Multi"))">Multi</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("PickUp"))">PickUp</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("Skill"))">Skill</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("Standing"))">Standing</MudChip>
+                                <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => SetSkipType("WeaponAssembly"))">WeaponAssembly</MudChip>
+                            </div>
                         </MudItem>
                     </MudGrid>
                 </MudPaper>
@@ -472,6 +449,52 @@
         </MudStack>
     </MudContainer>
 </div>
+
+<style>
+    .qfm-ref-table {
+        width: 100%;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .qfm-ref-table tr td:first-child {
+        font-size: 0.78rem;
+        color: #b39ddb;
+        font-weight: 500;
+        white-space: nowrap;
+        padding-right: 1rem;
+        cursor: pointer;
+    }
+
+    .qfm-ref-table tr td:first-child:hover {
+        text-decoration: underline;
+    }
+
+    .qfm-ref-table tr td:last-child {
+        font-weight: 600;
+        color: #e0e0e0;
+    }
+
+    .qfm-ref-table tr:hover td {
+        background-color: rgba(255, 193, 7, 0.06) !important;
+    }
+
+    .qfm-ref-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .qfm-ref-chips .mud-chip {
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .qfm-ref-chips .mud-chip:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+</style>
 
 @code {
     // --- СОСТОЯНИЕ ---
@@ -608,6 +631,8 @@
         _dirty = true;
     }
 
+    private void SetModifyType(string type) { _newModifyType = type; _dirty = true; }
+
     // --- Методы для SkipQuest.Traider ---
     private void AddSkipTrader()
     {
@@ -637,6 +662,13 @@
         _config.SkipQuest.Types = _config.SkipQuest.Types.Where(x => x != type).ToArray();
         _dirty = true;
     }
+
+    // --- Helper-методы для вставки из справочников ---
+    private void SetTraderId(string id) { _newTraderId = id; _dirty = true; }
+    private void SetSkipTrader(string name) { _newSkipTrader = name; _dirty = true; }
+    private void SetQuestType(string type) { _newQuestType = type; _dirty = true; }
+    private void SetFinishConditionType(string type) { _newFinishConditionType = type; _dirty = true; }
+    private void SetSkipType(string type) { _newSkipType = type; _dirty = true; }
 
     // --- Синхронизация строк с int[] ---
     private void SyncTempVars()

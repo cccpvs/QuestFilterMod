@@ -5,12 +5,6 @@ using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 
 
-#if DEBUG
-/*
- * 
- */
-
-#endif
 namespace QuestFilterMod.QuestFilter
 {
     public partial class FilterService
@@ -21,7 +15,6 @@ namespace QuestFilterMod.QuestFilter
         /// </summary>
         /// <param name="locId">Raw location ID (e.g., "55f2a33d4bdc2d8f068b4567").</param>
         /// <returns>List of valid target zone strings (e.g., ["factory_1", "factory_2"]), or empty list if none found.</returns>
-
         private List<string> GetExplorationTargets(string locId)
         {
             var allowed = Location.GetAllowedLocations(ConfigRandom).ToList();
@@ -115,7 +108,7 @@ namespace QuestFilterMod.QuestFilter
                     string weaponId = null;
                     if (killConfig?.Weapons?.Enable == true && killConfig.Weapons.Ids.Count > 0)
                     {
-                        weaponId = killConfig.Weapons.Ids[_random.Next(killConfig.Weapons.Ids.Count)];
+                        weaponId = killConfig.Weapons.Ids[random.Next(killConfig.Weapons.Ids.Count)];
                     }
 
                     return Generator.CounterCreator(
@@ -156,7 +149,7 @@ namespace QuestFilterMod.QuestFilter
                         ? random.Next(transferConfig.ItemCount[0], transferConfig.ItemCount[1] + 1)
                         : transferConfig.ItemCount[0];
 
-                    return Generator.ConditionHandoverItem(itemId, count, 0, () => idFactory().ToString(), _random);
+                    return Generator.ConditionHandoverItem(itemId, count, 0, () => idFactory().ToString(), random);
 
                 default:
                     return null;

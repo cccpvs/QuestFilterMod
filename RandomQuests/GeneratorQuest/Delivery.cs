@@ -8,6 +8,10 @@ namespace QuestFilterMod.RandomQuests
 {
     public partial class Generator
     {
+        /// <summary>
+        /// Generates a Delivery quest that requires leaving an item at a specific location.
+        /// </summary>
+        /// <returns>A populated Quest, or null if no valid deployment points are available.</returns>
         private Quest GenerateDeliveryQuest()
         {
             return GenerateDeployQuest(
@@ -16,6 +20,10 @@ namespace QuestFilterMod.RandomQuests
                 conditionType: "LeaveItemAtLocation"
             );
         }
+        /// <summary>
+        /// Generates a Beacon quest that requires placing a beacon at a specific location.
+        /// </summary>
+        /// <returns>A populated Quest, or null if no valid deployment points are available.</returns>
         private Quest GenerateBeaconQuest()
         {
             return GenerateDeployQuest(
@@ -24,7 +32,15 @@ namespace QuestFilterMod.RandomQuests
                 conditionType: "PlaceBeacon"
             );
         }
-        private Quest GenerateDeployQuest(string questType,DeployQuestConfig config,string conditionType)
+        /// <summary>
+        /// Generates a deploy quest (Delivery or Beacon) by selecting a random item and deployment point from allowed locations.
+        /// Tracks used deployment points to avoid duplicates.
+        /// </summary>
+        /// <param name="questType">Quest type category ("Delivery" or "Beacon").</param>
+        /// <param name="config">Deployment quest configuration with locations, items, and plant time.</param>
+        /// <param name="conditionType">Condition type: "LeaveItemAtLocation" for Delivery or "PlaceBeacon" for Beacon.</param>
+        /// <returns>A populated Quest of type <see cref="QuestTypeEnum.Discover"/>, or null if no valid deployment points are available.</returns>
+        private Quest GenerateDeployQuest(string questType, DeployQuestConfig config, string conditionType)
         {
             if (!config.Locations.Any()) return null;
 

@@ -1169,7 +1169,7 @@
   },
   "ComboQuest": {
     "Type": [ "Exploration", "Delivery", "Beacon", "Kills", "Transfer" ],
-    "Conditions": [ 2, 6 ],
+    "Conditions": [ 2, 5 ],
     "Location": true
   },
   "RewardMoney": {

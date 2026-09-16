@@ -22,6 +22,11 @@ namespace QuestFilterMod.RandomQuests
 {
     public partial class Generator
     {
+        /// <summary>
+        /// Generates an elimination quest that requires killing a specified number of enemy targets on a specific map.
+        /// Supports optional time-of-day constraints and weapon requirements.
+        /// </summary>
+        /// <returns>A populated Quest of type <see cref="QuestTypeEnum.Elimination"/>, or null if all combinations are exhausted.</returns>
         private Quest GenerateKillQuest()
         {
             var cfg = ConfigRandom.KillQuest;

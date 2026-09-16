@@ -1,4 +1,5 @@
 ﻿//ModelConfig.cs
+//Config.json
 
 using System.Text.Json.Serialization;
 

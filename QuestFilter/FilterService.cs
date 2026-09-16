@@ -147,7 +147,7 @@ public partial class FilterService
         var filteredQuests = new List<Quest>();
 
         var shouldCheckSkip = Config.SkipQuest != null &&
-                              (Config.SkipQuest.Traider.ToList().Count > 0 || Config.SkipQuest.Types.ToList().Count > 0);
+                              (Config.SkipQuest.Traider.Any() || Config.SkipQuest.Types.Any());
 
         foreach (var q in quests.Values)
         {
@@ -194,7 +194,7 @@ public partial class FilterService
         }
 
 
-        if (Config.ModifyBaseQuest.Enabled == true && OriginalQuestList.Count>0)
+        if (Config.ModifyBaseQuest.Enabled == true && OriginalQuestList.Count > 0)
         {
             _logger.Warning($"Modification of basic quests [{OriginalQuestList.Count}]. Wait...");
             _logger.Warning($"-----------------------------------------------------------------------------");
@@ -426,16 +426,11 @@ public partial class FilterService
     }
 
     /// <summary>
-    /// Normalizes a raw location ID (e.g., "factory_day", "55f2a33d4bdc2d8f068b4567") into its canonical PascalCase lowercase key (e.g., "factory_day").
+    /// Normalizes a raw location ID into its canonical key using the new LocationTable.
     /// Handles aliases, mapped keys, and direct lookups against location database.
     /// </summary>
     /// <param name="locationId">Raw location identifier from quest.</param>
-    /// <param name="tables">Database tables containing location metadata.</param>
     /// <returns>Normalized location key (lowercase Pascal name), or null if not found.</returns>
-
-    /// <summary>
-    /// Normalizes a raw location ID into its canonical key using the new LocationTable.
-    /// </summary>
     private string GetNormalizedLocationKey(string locationId)
     {
         if (string.Equals(locationId, "any", StringComparison.OrdinalIgnoreCase))
@@ -443,7 +438,7 @@ public partial class FilterService
             return "any";
         }
 
-        // Используем новый _locationTable
+        // Use the new _locationTable
         var locationDict = _locationTable?.GetDictionary();
 
         if (locationDict == null || locationDict.Count == 0)
@@ -452,40 +447,40 @@ public partial class FilterService
             return null;
         }
 
-        // 1. Пробуем через стандартный хелпер SPT
+        // 1. Try via standard SPT helper
         if (Location.TryGetPascalName(locationId, out var pascalName))
         {
             return pascalName.ToLowerInvariant();
         }
 
-        // 2. Пробуем через маппинг из LocationTable
+        // 2. Try via mapping from LocationTable
         var mappedKey = _locationTable.GetMappedKey(locationId);
 
         if (!string.IsNullOrEmpty(mappedKey))
         {
-            // Если маппинг что-то вернул, пробуем снова получить PascalName
+            // If mapping returned something, try to get PascalName again
             if (Location.TryGetPascalName(mappedKey, out var pascal2))
             {
                 return pascal2.ToLowerInvariant();
             }
 
-            // Если не вышло, возвращаем как есть
+            // If it didn't work, return as is
             return mappedKey.ToLowerInvariant();
         }
 
-        // 3. Фоллбэк: ручной поиск по ID в объектах локаций
+        // 3. Fallback: manual search by location ID in location objects
         foreach (var loc in locationDict)
         {
             var locObj = loc.Value;
             if (locObj?.Base == null) continue;
 
-            // В новых версиях SPT Base может содержать IdField (MongoId) или Id (string)
+            // In new SPT versions Base may contain IdField (MongoId) or Id (string)
             if (locObj.Base.IdField.ToString() == locationId)
             {
                 return loc.Key.ToLowerInvariant();
             }
 
-            // На всякий случай проверяем свойство Id, если оно есть
+            // Also check the Id property, just in case
             if (locObj.Base.Id == locationId)
             {
                 return loc.Key.ToLowerInvariant();

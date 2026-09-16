@@ -1,7 +1,7 @@
 ﻿@page "/questfiltermod/"
 @using MudBlazor
 @using QuestFilterMod.Web.Services
-@using System.Reflection
+@using QuestFilterMod
 
 @layout BaseMudBlazorLayout
 @inject ISnackbar Snackbar
@@ -120,20 +120,14 @@
 </div>
 
 @code {
-    private string _currentVersion = "1.0.6";
     private bool _hasUpdate;
     private string _latestVersion = "";
     private string _updateUrl = "";
     private string _checkError = "";
+    private string _currentVersion = MyModMetadata.VersionString;
 
     protected override async Task OnInitializedAsync()
     {
-        // Получаем версию из assembly
-        var asm = System.Reflection.Assembly.GetExecutingAssembly();
-        var infoVersion = asm.GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>();
-        if (infoVersion != null)
-            _currentVersion = infoVersion.InformationalVersion.TrimStart('v');
-
         await CheckForUpdates();
     }
 

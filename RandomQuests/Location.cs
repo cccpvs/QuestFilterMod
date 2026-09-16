@@ -59,7 +59,7 @@ namespace QuestFilterMod.RandomQuests
         /// </summary>
         /// <param name="locations">
         /// A dictionary retrieved from <see cref="SPTarkov.Server.Core.Models.Eft.Common.Location.GetDictionary()"/>.
-        /// The keys represent the PascalCase names of the locations (e.g., "Woods", "Factory4Day"),
+        /// The keys represent the PascalCase names of the locations (e.g., "Woods", "TarkovStreets"),
         /// and the values are the Location objects containing metadata, including the Base ID.
         /// </param>
         /// <remarks>
