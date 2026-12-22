@@ -27,11 +27,11 @@
     <EnableNETAnalyzers>false</EnableNETAnalyzers>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="SPTushonka.Common" Version="4.1.5" />
-    <PackageReference Include="SPTushonka.DI" Version="4.1.5" />
-    <PackageReference Include="SPTushonka.Reflection" Version="4.1.5" />
-    <PackageReference Include="SPTushonka.Server.Core" Version="4.1.5" />
-    <PackageReference Include="SPTushonka.Server.Web" Version="4.1.5" />
+    <PackageReference Include="SPTushonka.Common" Version="4.1.7" />
+    <PackageReference Include="SPTushonka.DI" Version="4.1.7" />
+    <PackageReference Include="SPTushonka.Reflection" Version="4.1.7" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="4.1.7" />
+    <PackageReference Include="SPTushonka.Server.Web" Version="4.1.7" />
   </ItemGroup>
   <ItemGroup>
     <None Update="Config.json">
