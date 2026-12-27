@@ -246,6 +246,13 @@
                         </MudItem>
                         
                         <MudItem xs="12" md="6">
+                            <MudNumericField @bind-Value="_config.ComboQuest.MoneyMult" Label="Money Multiplier" Variant="Variant.Outlined" Dense="true" Min="1" />
+                            <MudText Typo="Typo.caption" Class="spt-muted mt-1">
+                                Money reward multiplier for combo quests (e.g., 2 = double money)
+                            </MudText>
+                        </MudItem>
+                        
+                        <MudItem xs="12" md="6">
                             <MudSwitch @bind-Value="_config.ComboQuest.Location" Label="Location-based" Color="Color.Primary" />
                             <MudText Typo="Typo.caption" Class="spt-muted mt-1">
                                 Use random locations for each task in one quest
@@ -517,6 +524,14 @@
                         <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => { _newTraderId = "5ac3b934156ae10c4430e83c"; MarkDirty(); })">Ragman</MudChip>
                         <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => { _newTraderId = "5c0647fdd443bc2504c2d371"; MarkDirty(); })">Jaeger</MudChip>
                         <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => { _newTraderId = "6617beeaa9cfa777ca915b7c"; MarkDirty(); })">Ref</MudChip>
+                        <!-- SPT 5.0 New Traders -->
+                        <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => { _newTraderId = "656f0f98d86f7740b86f7740b34b1"; MarkDirty(); })">BTRDriver</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => { _newTraderId = "688246958448b05efd61d462"; MarkDirty(); })">Voivoda</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => { _newTraderId = "69e90d6cc77b63940375b9173"; MarkDirty(); })">Survivor</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => { _newTraderId = "688246518448b05efd61d461"; MarkDirty(); })">MrKerman</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => { _newTraderId = "68fe15990f29ba3fdbba9d55"; MarkDirty(); })">RadioStation</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => { _newTraderId = "638f541a29ffd1183d187f57"; MarkDirty(); })">Warden</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Outlined" @onclick="@(() => { _newTraderId = "68fe15910f29ba3fdbba9d54"; MarkDirty(); })">Taran</MudChip>
                     </div>
                 </MudPaper>
             </MudTabPanel>
@@ -766,6 +781,7 @@
             ComboQuest = new()
             {
                 Conditions = [2, 6],
+                MoneyMult = 1,
                 Location = true,
                 Type = [ "Exploration", "Delivery", "Beacon", "Kills", "Transfer" ]
             },

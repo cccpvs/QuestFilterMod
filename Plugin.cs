@@ -1,4 +1,4 @@
-﻿//Plugin.cs
+﻿//Plugin.cs 
 
 using HarmonyLib;
 using QuestFilterMod.QuestFilter;
@@ -39,6 +39,7 @@ public class Plugin : IOnUpdate
     private Generator _randomQuestGenerator = null;
     private FilterService _questFilterService = null;
     private bool _applied = false;
+    private bool _configLoaded = false;
     private readonly CustomQuestService _customQuestService;
     private Clear _temporaryQuestCleaner = null!;
     private readonly SaveServer _saveServer;
@@ -274,9 +275,9 @@ public class Plugin : IOnUpdate
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
             Config = JsonSerializer.Deserialize<ModelConfig>(json, options) ?? new ModelConfig();
 
-            if (Config.Debug)
+            if (Config.Debug && !_configLoaded)
             {
-               
+                _configLoaded = true;
                 _logger.Info("[QuestFilterMod] ✅ The Config is loaded.");
 #if DEBUG
                 _logger.Warning($"[QuestFilterMod][Plugin] Enabled={Config.Enabled}, GenerateRandom={Config.GenerateRandomQuests?.Enable}");
@@ -285,8 +286,11 @@ public class Plugin : IOnUpdate
         }
         catch (Exception ex)
         {
-            if (Config.Debug)
+            if (Config.Debug && !_configLoaded)
+            {
+                _configLoaded = true;
                 _logger.Info($"[QuestFilterMod] Error loading Config: {ex.Message}");
+            }
 
             Config = new ModelConfig();
         }
@@ -300,6 +304,8 @@ public class Plugin : IOnUpdate
  * 
  * Вызов через консоль игры получение точек квестов на каждой локации.
  * Теперь частично клиент на каждой локации имеет Scene - Quest
+ * Некоторые локации содержат в DisignMain - 
+ *      custom, Woods, Shoreline, Reserve_Base, Lighthouse, Shopping_Mall, Labyrinth(1), Laboratory, 
  * sinai-dev-UnityExplorer
  * 
  * 

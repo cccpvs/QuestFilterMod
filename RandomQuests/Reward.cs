@@ -52,6 +52,16 @@ namespace QuestFilterMod.RandomQuests
             if (!ConfigRandom.RewardMoney.Enabled || string.IsNullOrEmpty(ConfigRandom.RewardMoney.Tpl)) return;
 
             int amount = GenerateRandomAmount(ConfigRandom.RewardMoney.Min, ConfigRandom.RewardMoney.Max, ConfigRandom.RewardMoney.Step);
+
+            // Apply combo quest money multiplier if set
+            if (quest.ExtensionData?.TryGetValue("moneyMultiplier", out var multObj) == true &&
+                multObj is int multiplier && multiplier > 1)
+            {
+                amount *= multiplier;
+                if (Plugin.Config.Debug)
+                    _logger.Info($"[QuestFilterMod][Reward] Combo money multiplier x{multiplier}: {amount} RUB");
+            }
+
             AddItemReward(quest, ConfigRandom.RewardMoney.Tpl, amount, "RUB");
         }
         /// <summary>

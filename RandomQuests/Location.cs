@@ -9,7 +9,8 @@ namespace QuestFilterMod.RandomQuests
     {
 #if DEBUG
         /*
-             [LOC] Bigmap → 56f40101d2720b2a4d8b45d6
+        SPT 4.1     
+        [LOC] Bigmap → 56f40101d2720b2a4d8b45d6
              [LOC] Develop → 56db0b3bd2720bb0678b4567
              [LOC] Factory4Day → 55f2d3fd4bdc2d5f408b4567
              [LOC] Factory4Night → 59fc81d786f774390775787e
@@ -29,6 +30,36 @@ namespace QuestFilterMod.RandomQuests
              [LOC] Sandbox → 653e6760052c01c1c805532f
              [LOC] SandboxHigh → 65b8d6f5cdde2479cb2a3125
         */
+
+
+        /* SPTarkov 5.0
+            [LOC] Bigmap → 56f40101d2720b2a4d8b45d6
+            [LOC] Develop → 56db0b3bd2720bb0678b4567
+            [LOC] Factory4Day → 55f2d3fd4bdc2d5f408b4567
+            [LOC] Factory4Night → 59fc81d786f774390775787e
+            [LOC] Hideout → 599319c986f7740dca3070a6
+            [LOC] Interchange → 5714dbc024597771384a510d
+            [LOC] Laboratory → 5b0fc42d86f7744a585f9105
+            [LOC] Lighthouse → 5704e4dad2720bb55b8b4567
+            [LOC] Lighthouse2 → 6167f1b7948c017d936e882b   +
+            [LOC] PrivateArea → 5704e64ad2720bb55b8b456e
+            [LOC] RezervBase → 5704e5fad2720bc05b8b4567
+            [LOC] Shoreline → 5704e554d2720bac5b8b456e
+            [LOC] Suburbs → 5714dc342459777137212e0b
+            [LOC] TarkovStreets → 5714dc692459777137212e12
+            [LOC] Labyrinth → 6733700029c367a3d40b02af
+            [LOC] Terminal → 65cc8f81a9aac3e77d0cfd3e     +
+            [LOC] TerminalUi → 6925a2c38bdebd9e2302692e    +
+            [LOC] Town → 5704e47ed2720bb35b8b4568
+            [LOC] Woods → 5704e3c2d2720bac5b8b4567
+            [LOC] Sandbox → 653e6760052c01c1c805532f
+            [LOC] SandboxStart → 68236e8153654e8c1200798a     +
+            [LOC] SandboxHigh → 65b8d6f5cdde2479cb2a3125
+            [LOC] Icebreaker → 69af492a4819ea4ba10a69c5      +
+            [LOC] LaboratoryDark → 6a294a5b5eb5f9a1700417b7     +
+            [LOC] FactoryEvent → 6a8dd1325e15a5ea2e010820      +
+            [LOC] LaboratoryEvent → 6a8dd0941fc6ba7a9505908f      +
+         **/
 #endif
 
         private static readonly FrozenDictionary<string, string> _pascalToJson = new Dictionary<string, string>
@@ -105,6 +136,13 @@ namespace QuestFilterMod.RandomQuests
         /// </example>
         public static bool TryGetPascalName(string locationId, out string pascalName)
         {
+            // "any" — это не ID локации, а специальный маркер
+            if (string.Equals(locationId, "any", StringComparison.OrdinalIgnoreCase))
+            {
+                pascalName = "any";
+                return true;
+            }
+            
             return IdToPascalName.TryGetValue(locationId, out pascalName!);
         }
 

@@ -7,9 +7,9 @@ namespace QuestFilterMod;
 
 public class MyModMetadata : IModMetadata, IModBlazorMetadata
 {
-    public const string VersionString = "1.0.7";
-    public const string AssemblyVersionString = "1.0.7.0";
-    public const string SptVersionString = "~4.1.7";
+    public const string VersionString = "1.1.0";
+    public const string AssemblyVersionString = "1.1.0.0";
+    public const string SptVersionString = "~5.0.0";
     public const string CopyrightString = "Copyright MIT © 2026 by cccpvs";
     public string ModGuid { get; init; } = "com.cccpvs.QuestFilterMod";
     public string Name { get; init; } = "QuestFilterMod";

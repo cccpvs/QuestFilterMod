@@ -132,7 +132,25 @@ namespace QuestFilterMod.RepeatableQuestCleaner
                 CanShowNotificationsInGame = false,
                 Restartable = false,
                 ChangeStandingCost = 0,
-                SptRepatableGroupName = null
+                SptRepatableGroupName = null,
+
+#if DEBUG
+                //Update SPT 5
+#endif
+                FailMessageText = $"quest_failed",
+                IsKey = false,
+                InstantComplete = false,
+                StartedMessageText = $"quest_started",
+                SuccessMessageText = $"quest_success",
+                DeclinePlayerMessage = "",
+                CompletePlayerMessage = "",
+                ChangeQuestMessageText = $"quest_change",
+                ProgressSource = "eft",
+                GameModes = [],
+                ArenaLocations = [],
+                Note = "note",
+                SecretQuest = false,
+                RankingModes = []
             };
         }
 #endif

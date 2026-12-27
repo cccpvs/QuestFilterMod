@@ -396,6 +396,10 @@ namespace QuestFilterMod.RandomQuests.Models
         /// Array of condition types to combine (e.g., "Exploration", "Kills").
         /// </summary>
         public string[] Type { get; set; } = ["Exploration", "Kills"];
+        /// <summary>
+        /// Multiplier for money reward (e.g., 2 = double money for combo quests with multiple tasks).
+        /// </summary>
+        public int MoneyMult { get; set; } = 1;
     }
 
     /// <summary>

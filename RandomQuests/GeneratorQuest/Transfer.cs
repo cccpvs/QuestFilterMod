@@ -56,8 +56,22 @@ namespace QuestFilterMod.RandomQuests
                 {
                     q.Location = "any";
                     q.Type = QuestTypeEnum.PickUp;
-                    q.Conditions ??= new QuestConditionTypes();
-
+                    if (q.Conditions == null)
+                    {
+                        q.Conditions = new QuestConditionTypes
+                        {
+                            AvailableForFinish = new(),
+                            AvailableForStart = new(),
+                            Fail = new()
+                        };
+                    }
+                    else
+                    {
+                        q.Conditions.AvailableForFinish ??= new();
+                        q.Conditions.AvailableForStart ??= new();
+                        q.Conditions.Fail ??= new();
+                    }
+                    
 
                     for (int i = 0; i < conditions.Count; i++)
                     {
@@ -66,6 +80,7 @@ namespace QuestFilterMod.RandomQuests
                     }
 
                     q.Conditions.AvailableForFinish = conditions;
+                    q.Conditions.Fail = new List<QuestCondition> {};
                 });
             }
 

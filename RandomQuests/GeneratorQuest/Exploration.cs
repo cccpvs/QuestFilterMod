@@ -44,8 +44,8 @@ namespace QuestFilterMod.RandomQuests
 
                     if (!Location.TryGetPascalName(loc.Id, out var pascalName))
                         return;
-                    q.Conditions ??= new QuestConditionTypes();
 
+                    q.Conditions.Fail = new List<QuestCondition> {};
                     if (ConfigRandom.ExplorationQuest.Survive)
                     {
                         q.Conditions.AvailableForFinish = new List<QuestCondition>
@@ -64,6 +64,7 @@ namespace QuestFilterMod.RandomQuests
                                 ConditionSurvivedExit(idFactory),
                                 ConditionLocation(pascalName, idFactory))
                         };
+                       
                     }
                     else {
                         q.Conditions.AvailableForFinish = new List<QuestCondition>

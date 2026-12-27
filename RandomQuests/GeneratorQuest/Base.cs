@@ -30,7 +30,7 @@ namespace QuestFilterMod.RandomQuests
             {
                 Id = questId,
                 Name = $"{questId} name",
-                QuestName = $"{questId} questName",
+                //QuestName = $"{questId} questName",
                 Description = $"{questId} description",
                 Note = $"{questId} note",
                 TraderId = new MongoId(ConfigRandom.TraderIds.RandomItem(_random)),
@@ -43,7 +43,23 @@ namespace QuestFilterMod.RandomQuests
                 RankingModes = [],
                 SecretQuest = false,
                 Status = 0,
-                
+#if DEBUG
+                //Update SPT 5
+#endif
+                FailMessageText = $"{questId} quest_failed",
+                IsKey = false,
+                InstantComplete = false,
+                StartedMessageText = $"{questId} quest_started",
+                SuccessMessageText = $"{questId} quest_success",
+                DeclinePlayerMessage = "",
+                CompletePlayerMessage = "",
+                ChangeQuestMessageText = $"{questId} quest_change",
+                ProgressSource = "eft",
+                GameModes = [],
+                ArenaLocations = [],
+
+
+
                 Conditions = new QuestConditionTypes
                 {
                     AvailableForStart = new(),
@@ -73,11 +89,20 @@ namespace QuestFilterMod.RandomQuests
 
             build(quest, idFactory);
 
-
 #if DEBUG
             if (Plugin.Config.Debug)
             {
-                _logger.Info($"[QuestFilterMod][Base] 🧾 AFTER build(): TraderId = {quest.TraderId}");
+                _logger.Info($"[QuestFilterMod][Base] 🧾 AFTER build(): TraderId = {quest.TraderId}, Location = '{quest.Location}'");
+                
+                // Проверяем есть ли Location в маппинге
+                if (!Location.TryGetPascalName(quest.Location, out var pascalName))
+                {
+                    _logger.Warning($"[QuestFilterMod][Base] ⚠️ Quest '{quest.Id}' has Location='{quest.Location}' but NOT found in IdToPascalName!");
+                }
+                else
+                {
+                    _logger.Info($"[QuestFilterMod][Base] ✅ Location resolved: '{quest.Location}' → '{pascalName}'");
+                }
             }
 #endif
             if (string.IsNullOrEmpty(quest.Location))

@@ -145,14 +145,29 @@ public partial class FilterService
 
         var skippedQuests = new List<Quest>();
         var filteredQuests = new List<Quest>();
+        var arenaQuestIds = new List<MongoId>();
 
         var shouldCheckSkip = Config.SkipQuest != null &&
                               (Config.SkipQuest.Traider.Any() || Config.SkipQuest.Types.Any());
 
         foreach (var q in quests.Values)
         {
-            if (!allowedTypes.Contains(q.Type)) continue;
-            if (ShouldExcludeByProgressSource(q, Config)) continue;
+            // Сначала проверяем арены — они могут иметь любой тип
+            if (ShouldExcludeByProgressSource(q, Config))
+            {
+                arenaQuestIds.Add(q.Id);
+                if (Plugin.Config.Debug)
+                    _logger.Info($"[QuestFilterMod][FilterService] ✅ ArenaQuest: '{q.Name}' ProgressSource='{q.ProgressSource}'");
+                continue;
+            }
+
+            if (!allowedTypes.Contains(q.Type))
+            {
+                if (Plugin.Config.Debug)
+                    _logger.Info($"[QuestFilterMod][FilterService] ❌ Quest '{q.Name}' type='{q.Type}' NOT in allowedTypes — skipped");
+                continue;
+            }
+
 
             if (shouldCheckSkip && ShouldSkipQuest(q, Config.SkipQuest))
                 skippedQuests.Add(q);
@@ -165,15 +180,19 @@ public partial class FilterService
         if (Plugin.Config.Debug && skippedQuests.Count > 0)
             _logger.Info($"[QuestFilterMod][FilterService] ✅ Excluded {skippedQuests.Count} quests from filtering (SkipQuest rules).");
 
+        if (Plugin.Config.Debug && arenaQuestIds.Count > 0)
+            _logger.Info($"[QuestFilterMod][FilterService] ✅ Excluded {arenaQuestIds.Count} arena quests (ExcludeArenaQuests = true).");
+
         var OriginalQuestList = SelectQuests(filteredQuests, Config, random);
 
         if (Config.RemoveStandartQuests)
         {
             var selectedIds = OriginalQuestList.Select(q => q.Id).ToHashSet();
             var skippedIds = skippedQuests.Select(q => q.Id).ToHashSet();
+            var arenaIds = new HashSet<MongoId>(arenaQuestIds);
 
             var toRemoveIds = quests.Keys
-                    .Where(id => !selectedIds.Contains(id) && !skippedIds.Contains(id))
+                    .Where(id => !selectedIds.Contains(id) && !skippedIds.Contains(id) && !arenaIds.Contains(id))
                     .ToHashSet();
 
             if (toRemoveIds.Count > 0)
@@ -188,9 +207,25 @@ public partial class FilterService
         }
         else
         {
-
-            if (Plugin.Config.Debug)
-                _logger.Info($"[QuestFilterMod][FilterService] RemoveStandartQuests = false → all standard quests preserved");
+            // При RemoveStandartQuests = false стандартные квесты сохраняются,
+            // но арена-квесты всё равно удаляем, если ExcludeArenaQuests = true
+            if (Config.ExcludeArenaQuests && arenaQuestIds.Count > 0)
+            {
+                var arenaIds = new HashSet<MongoId>(arenaQuestIds);
+                foreach (var id in arenaIds)
+                {
+                    if (quests.ContainsKey(id))
+                        quests.Remove(id);
+                }
+                filter_Deleted += arenaIds.Count;
+                if (Plugin.Config.Debug)
+                    _logger.Info($"[QuestFilterMod][FilterService] Removed {arenaIds.Count} arena quests from DB (ExcludeArenaQuests = true, RemoveStandartQuests = false)");
+            }
+            else
+            {
+                if (Plugin.Config.Debug)
+                    _logger.Info($"[QuestFilterMod][FilterService] RemoveStandartQuests = false → all standard quests preserved");
+            }
         }
 
 
@@ -242,8 +277,14 @@ public partial class FilterService
                         var locationName = Location.TryGetPascalName(randomQuest.Location, out var pascalName)
                         ? pascalName.ToLowerInvariant()
                         : "unknown";
+                        
+                        if (locationName == "unknown")
+                        {
+                            _logger.Warning($"[QuestFilterMod][FilterService] ⚠️ Quest '{randomQuest.Name}' has Location='{randomQuest.Location}' but NOT found in IdToPascalName!");
+                            _logger.Warning($"[QuestFilterMod][FilterService]   Total locations in map: {Location.IdToPascalName.Count}");
+                        }
+                        
                         _logger.Success($"[QuestFilterMod][FilterService] Quest generated: '{randomQuest.Name}' (ID: {randomQuest.Id}, location: {locationName})");
-
                     }
                 }
 

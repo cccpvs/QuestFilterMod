@@ -47,6 +47,15 @@ namespace QuestFilterMod.RandomQuests
                     : "any";
                 q.Type = SPTarkov.Server.Core.Models.Enums.QuestTypeEnum.Multi;
 
+                // Set money multiplier for combo quests
+                if (cfg.MoneyMult > 1)
+                {
+                    q.ExtensionData = new Dictionary<string, object>
+                    {
+                        ["moneyMultiplier"] = cfg.MoneyMult
+                    };
+                }
+
                 string pascalName = null;
                 var conditions = new List<QuestCondition>();
 

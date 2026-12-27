@@ -70,14 +70,22 @@
 ```json
 [
   "54cb50c76803fa8b248b4571",  // Prapor
-  "54cb57776803fa99248b456e",  // Mechanic
-  "579dc571d53a0658a154fbec",  // Therapist
+  "54cb57776803fa99248b456e",  // Therapist
+  "579dc571d53a0658a154fbec",  // Fence
   "58330581ace78e27b8b10cee",  // Skier
   "5935c25fb3acc3127c3d8cd9",  // Peacekeeper
-  "5a7c2eca46aef81a7ca2145d",  // Jaeger
-  "ac1927ce204e4409e280c321",  // Fence
-  "5c0647fdd443bc2504c2d371",  // Lightkeeper
-  "6617beeaa9cfa777ca915b7c"   // Reserve
+  "5a7c2eca46aef81a7ca2145d",  // Mechanic
+  "5ac3b934156ae10c4430e83c",  // Ragman
+  "5c0647fdd443bc2504c2d371",  // Jaeger
+  "6617beeaa9cfa777ca915b7c",  // Ref
+  "656f0f98d86f7740b86f7740b34b1",  // BTRDriver
+  // SPT 5.0 New Traders
+  "688246958448b05efd61d462",  // Voivoda
+  "69e90d6cc77b63940375b9173",  // Survivor
+  "688246518448b05efd61d461",  // MrKerman
+  "68fe15990f29ba3fdbba9d55",  // RadioStation
+  "638f541a29ffd1183d187f57",  // Warden
+  "68fe15910f29ba3fdbba9d54"   // Taran
 ]
 ```
 
@@ -85,7 +93,7 @@
 
 ### `ExcludeArenaQuests`
 
-Убирает из списка квесты, связанные с Ареной наёмников или выполняемые на арене.
+Убирает из списка квесты, связанные с Тарков Арены. УБирает из списка эти квесты.
 
 ---
 
@@ -306,15 +314,6 @@
 
 > [!NOTE]
 > Фильтры из `Config.json` на случайно сгенерированные квесты **не распространяются**.
-
----
-
-## Требования и совместимость
-
-- **SPT Aki** 3.x+
-- Мод создан для использования с модом [Vagabond](https://forge.sp-tarkov.com/mod/2642/vagabond) (~v0.7)
-- Тестировался с модом [Lotus](https://forge.sp-tarkov.com/mod/1232/lotus) 1.7.2
-- Работает на стандартной версии игры без дополнительных модификаций
 
 ---
 

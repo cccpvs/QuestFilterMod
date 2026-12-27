@@ -154,6 +154,22 @@ namespace QuestFilterMod.RandomQuests
                 if (locations != null && !Location.IdToPascalName.Any())
                 {
                     Location.Initialize(locations);
+                    if (Plugin.Config.Debug)
+                        _logger.Info($"[QuestFilterMod][Generator] ✅ Location initialized: {Location.IdToPascalName.Count} locations mapped");
+                    else if (Location.IdToPascalName.Count == 0)
+                        _logger.Warning($"[QuestFilterMod][Generator] ⚠️ Location initialization returned 0 locations!");
+                }
+
+                if (Plugin.Config.Debug && locations != null)
+                {
+                    _logger.Info($"[QuestFilterMod][Generator] 🔍 Location dictionary count: {locations.Count}");
+                    int withId = 0, withoutId = 0;
+                    foreach (var kvp in locations.Take(5))
+                    {
+                        var hasId = !string.IsNullOrEmpty(kvp.Value?.Base?.IdField);
+                        if (hasId) withId++; else withoutId++;
+                        _logger.Info($"  - {kvp.Key}: IdField={kvp.Value?.Base?.IdField ?? "NULL"}");
+                    }
                 }
 
                 var candidates = new List<(string Type, Func<Quest> Generator)>();

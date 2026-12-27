@@ -151,6 +151,7 @@ namespace QuestFilterMod.RandomQuests
                 Value = 1,
                 Index = Index,
                 ZoneId = zoneId,
+                ZoneIds = new List<string> { zoneId },
                 DynamicLocale = false,
                 MaxDurability = 100,
                 MinDurability = 0,

@@ -74,9 +74,24 @@ namespace QuestFilterMod.QuestFilter
 
             foreach (var quest in selectedQuests)
             {
-                quest.Conditions ??= new QuestConditionTypes();
-                quest.Conditions.AvailableForStart ??= new List<QuestCondition>();
-                quest.Conditions.AvailableForStart.Clear(); 
+                if (quest.Conditions == null)
+                {
+                    quest.Conditions = new QuestConditionTypes
+                    {
+                        AvailableForFinish = new(),
+                        AvailableForStart = new(),
+                        Fail = new()
+                    };
+                }
+                else
+                {
+                    quest.Conditions.AvailableForFinish ??= new();
+                    quest.Conditions.AvailableForStart ??= new();
+                    quest.Conditions.Fail ??= new();
+                }
+
+                quest.Conditions.AvailableForStart.Clear();
+                quest.Conditions.Fail = new List<QuestCondition> {};
 
                 if (dependencyMap.TryGetValue(quest.Id, out var parentIds))
                 {
