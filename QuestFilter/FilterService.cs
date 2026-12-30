@@ -156,15 +156,19 @@ public partial class FilterService
             if (ShouldExcludeByProgressSource(q, Config))
             {
                 arenaQuestIds.Add(q.Id);
+#if DEBUG
                 if (Plugin.Config.Debug)
                     _logger.Info($"[QuestFilterMod][FilterService] ✅ ArenaQuest: '{q.Name}' ProgressSource='{q.ProgressSource}'");
+#endif
                 continue;
             }
 
             if (!allowedTypes.Contains(q.Type))
             {
+#if DEBUG
                 if (Plugin.Config.Debug)
                     _logger.Info($"[QuestFilterMod][FilterService] ❌ Quest '{q.Name}' type='{q.Type}' NOT in allowedTypes — skipped");
+#endif
                 continue;
             }
 
@@ -180,19 +184,48 @@ public partial class FilterService
         if (Plugin.Config.Debug && skippedQuests.Count > 0)
             _logger.Info($"[QuestFilterMod][FilterService] ✅ Excluded {skippedQuests.Count} quests from filtering (SkipQuest rules).");
 
-        if (Plugin.Config.Debug && arenaQuestIds.Count > 0)
-            _logger.Info($"[QuestFilterMod][FilterService] ✅ Excluded {arenaQuestIds.Count} arena quests (ExcludeArenaQuests = true).");
+        // Удаляем арены сразу, если ExcludeArenaQuests = true — всегда, независимо от настроек
+        if (Config.ExcludeArenaQuests && arenaQuestIds.Count > 0)
+        {
+            var arenaIds = new HashSet<MongoId>(arenaQuestIds);
+            foreach (var id in arenaIds)
+            {
+                if (quests.ContainsKey(id))
+                    quests.Remove(id);
+            }
+            filter_Deleted += arenaIds.Count;
+            if (Plugin.Config.Debug)
+                _logger.Info($"[QuestFilterMod][FilterService] Removed {arenaIds.Count} arena quests from DB (ExcludeArenaQuests = true)");
+        }
 
         var OriginalQuestList = SelectQuests(filteredQuests, Config, random);
 
-        if (Config.RemoveStandartQuests)
+        // Проверяем, активен ли RandomBasic (count > 0 или хотя бы одна локация > 0)
+        // Но только если QuestTypes не пустой — иначе нет базы для выбора
+        var locationProps = Config.RandomBasic.Location.GetType().GetProperties();
+        bool hasLocationFilters = locationProps
+            .Select(p => p.GetValue(Config.RandomBasic.Location))
+            .Any(v => v is int count && count > 0);
+        bool isRandomBasicActive = hasLocationFilters || Config.RandomBasic.Count > 0;
+
+        // Если QuestTypes пустой — RandomBasic не применяется, нет квестов для выбора
+        if (isRandomBasicActive && (Config.QuestTypes == null || Config.QuestTypes.Length == 0))
         {
+            isRandomBasicActive = false;
+            if (Plugin.Config.Debug)
+                _logger.Info("[QuestFilterMod][FilterService] QuestTypes is empty — RandomBasic is skipped");
+        }
+
+        if (isRandomBasicActive)
+        {
+            // RandomBasic активен — фильтруем и удаляем все квесты, не попавшие в выборку,
+            // независимо от значения RemoveStandartQuests
+            // Арены уже удалены выше (строки 187-199), их не нужно учитывать повторно
             var selectedIds = OriginalQuestList.Select(q => q.Id).ToHashSet();
             var skippedIds = skippedQuests.Select(q => q.Id).ToHashSet();
-            var arenaIds = new HashSet<MongoId>(arenaQuestIds);
 
             var toRemoveIds = quests.Keys
-                    .Where(id => !selectedIds.Contains(id) && !skippedIds.Contains(id) && !arenaIds.Contains(id))
+                    .Where(id => !selectedIds.Contains(id) && !skippedIds.Contains(id))
                     .ToHashSet();
 
             if (toRemoveIds.Count > 0)
@@ -200,35 +233,40 @@ public partial class FilterService
                 foreach (var id in toRemoveIds)
                     quests.Remove(id);
 
-                filter_Deleted = toRemoveIds.Count;
+                filter_Deleted += toRemoveIds.Count;
                 if (Plugin.Config.Debug)
-                    _logger.Info($"[QuestFilterMod][FilterService] Removed {filter_Deleted} quests from DB (not in selected list)");
+                    _logger.Info($"[QuestFilterMod][FilterService] Removed {toRemoveIds.Count} quests from DB (RandomBasic filter applied)");
+            }
+        }
+        else if (Config.RemoveStandartQuests)
+        {
+            // RemoveStandartQuests = true, RandomBasic не задан
+            // Удаляем все квесты, не прошедшие фильтрацию по типам
+            // Арены уже удалены выше, их не нужно учитывать повторно
+            var filteredIds = filteredQuests.Select(q => q.Id).ToHashSet();
+            var skippedIds = skippedQuests.Select(q => q.Id).ToHashSet();
+
+            var toRemoveIds = quests.Keys
+                    .Where(id => !filteredIds.Contains(id) && !skippedIds.Contains(id))
+                    .ToHashSet();
+
+            if (toRemoveIds.Count > 0)
+            {
+                foreach (var id in toRemoveIds)
+                    quests.Remove(id);
+
+                filter_Deleted += toRemoveIds.Count;
+                if (Plugin.Config.Debug)
+                    _logger.Info($"[QuestFilterMod][FilterService] Removed {toRemoveIds.Count} quests from DB (RemoveStandartQuests, RandomBasic inactive)");
             }
         }
         else
         {
-            // При RemoveStandartQuests = false стандартные квесты сохраняются,
-            // но арена-квесты всё равно удаляем, если ExcludeArenaQuests = true
-            if (Config.ExcludeArenaQuests && arenaQuestIds.Count > 0)
-            {
-                var arenaIds = new HashSet<MongoId>(arenaQuestIds);
-                foreach (var id in arenaIds)
-                {
-                    if (quests.ContainsKey(id))
-                        quests.Remove(id);
-                }
-                filter_Deleted += arenaIds.Count;
-                if (Plugin.Config.Debug)
-                    _logger.Info($"[QuestFilterMod][FilterService] Removed {arenaIds.Count} arena quests from DB (ExcludeArenaQuests = true, RemoveStandartQuests = false)");
-            }
-            else
-            {
-                if (Plugin.Config.Debug)
-                    _logger.Info($"[QuestFilterMod][FilterService] RemoveStandartQuests = false → all standard quests preserved");
-            }
+            // RemoveStandartQuests = false и RandomBasic не задан
+            // Стандартные квесты сохраняются, арены уже удалены выше (строки 187-199)
+            if (Plugin.Config.Debug)
+                _logger.Info($"[QuestFilterMod][FilterService] RemoveStandartQuests = false, RandomBasic inactive → all standard quests preserved");
         }
-
-
         if (Config.ModifyBaseQuest.Enabled == true && OriginalQuestList.Count > 0)
         {
             _logger.Warning($"Modification of basic quests [{OriginalQuestList.Count}]. Wait...");
@@ -409,12 +447,12 @@ public partial class FilterService
             })
             .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
 
-        var locationProps = Config.RandomQuests.Location.GetType().GetProperties();
+        var locationProps = Config.RandomBasic.Location.GetType().GetProperties();
         bool hasLocationFilters = locationProps
-            .Select(p => p.GetValue(Config.RandomQuests.Location))
+            .Select(p => p.GetValue(Config.RandomBasic.Location))
             .Any(v => v is int count && count > 0);
 
-        if (!hasLocationFilters && Config.RandomQuests.Count == 0)
+        if (!hasLocationFilters && Config.RandomBasic.Count == 0)
         {
             if (Config.GenerateRandomQuests.Enable && Config.GenerateRandomQuests.Count > 0)
             {
@@ -432,37 +470,38 @@ public partial class FilterService
 
         foreach (var prop in locationProps)
         {
-            var value = prop.GetValue(Config.RandomQuests.Location);
+            var value = prop.GetValue(Config.RandomBasic.Location);
             if (value is not int count || count <= 0) continue;
 
             string locationKey = prop.Name.ToLowerInvariant();
             AddFromGroup(grouped, locationKey, count, selected, random, Config.Debug);
-
         }
 
-        if (Config.RandomQuests.Count > 0 && selected.Count < Config.RandomQuests.Count)
+        if (Config.RandomBasic.Count > 0 && selected.Count < Config.RandomBasic.Count)
         {
-            var remaining = Config.RandomQuests.Count - selected.Count;
+            var remaining = Config.RandomBasic.Count - selected.Count;
             var alreadySelectedIds = selected.Select(q => q.Id).ToHashSet();
-            var available = allQuests.Where(q => !alreadySelectedIds.Contains(q.Id)).ToList();
+            // Исключаем "unknown" квесты — у них не найдена локация
+            var available = allQuests
+                .Where(q => !alreadySelectedIds.Contains(q.Id) && !q.Location.Equals("unknown", StringComparison.OrdinalIgnoreCase))
+                .ToList();
 
             var extra = available.OrderBy(_ => random.Next()).Take(remaining).ToList();
             selected.AddRange(extra);
 
             if (Config.Debug)
-                _logger.Info($"[QuestFilterMod][FilterService] Added {extra.Count} quests to achieve total={Config.RandomQuests.Count}");
-        }
+                _logger.Info($"[QuestFilterMod][FilterService] Added {extra.Count} quests to achieve total={Config.RandomBasic.Count}");
 
-        if (Config.Debug)
-        {
-            _logger.Info("[QuestFilterMod][FilterService] 🔍 Sample location checks:");
-            foreach (var q in allQuests.Take(5))
+            // Предупреждение о неизвестных локациях
+            if (grouped.TryGetValue("unknown", out var unknownList) && unknownList.Count > 0)
             {
-                var normalized = GetNormalizedLocationKey(q.Location);
-                _logger.Info($"  - Quest '{q.Name}' → loc='{q.Location}' → normalized='{normalized}'");
+                var unknownIds = unknownList.Select(q => $"{q.Id}('{q.Name}')").Take(10).ToList();
+                var unknownMsg = string.Join(", ", unknownIds);
+                if (unknownList.Count > 10)
+                    unknownMsg += $", ... и ещё {unknownList.Count - 10}";
+                _logger.Warning($"[QuestFilterMod][FilterService] ⚠️ {unknownList.Count} quests have unknown location (not selected): {unknownMsg}");
             }
         }
-
         return selected;
     }
 
@@ -479,7 +518,6 @@ public partial class FilterService
             return "any";
         }
 
-        // Use the new _locationTable
         var locationDict = _locationTable?.GetDictionary();
 
         if (locationDict == null || locationDict.Count == 0)
@@ -496,17 +534,18 @@ public partial class FilterService
 
         // 2. Try via mapping from LocationTable
         var mappedKey = _locationTable.GetMappedKey(locationId);
-
         if (!string.IsNullOrEmpty(mappedKey))
         {
-            // If mapping returned something, try to get PascalName again
+            // If mapping returned a PascalName, use it directly
             if (Location.TryGetPascalName(mappedKey, out var pascal2))
             {
                 return pascal2.ToLowerInvariant();
             }
-
-            // If it didn't work, return as is
-            return mappedKey.ToLowerInvariant();
+            // If mapping returned the ID itself, skip and do manual search
+            if (mappedKey != locationId)
+            {
+                return mappedKey.ToLowerInvariant();
+            }
         }
 
         // 3. Fallback: manual search by location ID in location objects
@@ -515,20 +554,41 @@ public partial class FilterService
             var locObj = loc.Value;
             if (locObj?.Base == null) continue;
 
-            // In new SPT versions Base may contain IdField (MongoId) or Id (string)
+            // Check IdField (MongoId)
             if (locObj.Base.IdField.ToString() == locationId)
             {
                 return loc.Key.ToLowerInvariant();
             }
 
-            // Also check the Id property, just in case
+            // Check Id property
             if (locObj.Base.Id == locationId)
             {
                 return loc.Key.ToLowerInvariant();
             }
         }
 
-        _logger.Error($"[QuestFilterMod][FilterService] ❌ Could not find location for '{locationId}'");
+        // 4. Fallback: search by any alias/ID field in location
+        foreach (var loc in locationDict)
+        {
+            var locObj = loc.Value;
+            if (locObj?.Base == null) continue;
+
+            // Check all possible ID fields
+            var baseId = locObj.Base.IdField.ToString();
+            if (baseId == locationId)
+            {
+                return loc.Key.ToLowerInvariant();
+            }
+
+            var baseIdStr = locObj.Base.Id;
+            if (baseIdStr == locationId)
+            {
+                return loc.Key.ToLowerInvariant();
+            }
+        }
+
+        if (Plugin.Config.Debug)
+            _logger.Warning($"[QuestFilterMod][FilterService] ⚠️ Could not find location for ID '{locationId}'");
         return null;
     }
 

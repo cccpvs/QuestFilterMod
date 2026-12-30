@@ -276,14 +276,17 @@ namespace QuestFilterMod.RandomQuests.Models
         /// <summary>
         /// If true, rewards the deployed item at quest start.
         /// </summary>
+        [JsonPropertyOrder(0)]
         public bool StartItem { get; set; } = true;
         /// <summary>
         /// Time limit for planting the item (in seconds).
         /// </summary>
+        [JsonPropertyOrder(1)]
         public int PlantTime { get; set; } = 30000;
         /// <summary>
         /// Dictionary of locations with their target deployment zones.
         /// </summary>
+        [JsonPropertyOrder(3)]
         public Dictionary<string, LocationConfig> Locations { get; set; } = new();
     }
     /// <summary>
@@ -294,6 +297,7 @@ namespace QuestFilterMod.RandomQuests.Models
         /// <summary>
         /// List of item templates that can be deployed.
         /// </summary>
+        [JsonPropertyOrder(2)]
         public List<string> ItemPlant { get; set; } = new();
     }
     /// <summary>
@@ -366,17 +370,20 @@ namespace QuestFilterMod.RandomQuests.Models
     public class TransferQuestConfig
     {
         /// <summary>
-        /// List of item template IDs that can be transferred.
-        /// </summary>
-        public List<string> ItemIds { get; set; } = new();
-        /// <summary>
         /// [MinCount, MaxCount] — number of items to transfer.
         /// </summary>
+        [JsonPropertyOrder(0)]
         public int[] ItemCount { get; set; } = [1, 5];
         /// <summary>
         /// [MinConditions, MaxConditions] — number of transfer conditions.
         /// </summary>
+        [JsonPropertyOrder(1)]
         public int[] Condition { get; set; } = [1, 5];
+        /// <summary>
+        /// List of item template IDs that can be transferred.
+        /// </summary>
+        [JsonPropertyOrder(2)]
+        public List<string> ItemIds { get; set; } = new();
     }
 
     /// <summary>
@@ -385,20 +392,24 @@ namespace QuestFilterMod.RandomQuests.Models
     public class ComboQuestConfig
     {
         /// <summary>
+        /// Array of condition types to combine (e.g., "Exploration", "Kills").
+        /// </summary>
+        [JsonPropertyOrder(0)]
+        public string[] Type { get; set; } = ["Exploration", "Kills"];
+        /// <summary>
         /// [MinConditions, MaxConditions] — number of conditions in the combo.
         /// </summary>
+        [JsonPropertyOrder(1)]
         public int[] Conditions { get; set; } = [2, 4];
         /// <summary>
         /// If true, fixes the quest to a specific location.
         /// </summary>
+        [JsonPropertyOrder(2)]
         public bool Location { get; set; } = true;
-        /// <summary>
-        /// Array of condition types to combine (e.g., "Exploration", "Kills").
-        /// </summary>
-        public string[] Type { get; set; } = ["Exploration", "Kills"];
         /// <summary>
         /// Multiplier for money reward (e.g., 2 = double money for combo quests with multiple tasks).
         /// </summary>
+        [JsonPropertyOrder(3)]
         public int MoneyMult { get; set; } = 1;
     }
 
@@ -426,60 +437,74 @@ namespace QuestFilterMod.RandomQuests.Models
     public class QuestConfig
     {
         /// <summary>
+        /// Quest generation type flags and allowed locations.
+        /// </summary>
+        [JsonPropertyOrder(0)]
+        public QuestGenerationConfig QuestGeneration { get; set; } = new();
+        /// <summary>
         /// Exploration quest settings.
         /// </summary>
+        [JsonPropertyOrder(1)]
         public ExplorationQuestConfig ExplorationQuest { get; set; } = new();
-        /// <summary>
-        /// List of allowed trader IDs for quest assignment.
-        /// </summary>
-        public List<string> TraderIds { get; set; } = new();
-        /// <summary>
-        /// Default quest appearance settings.
-        /// </summary>
-        public DefaultQuestConfig DefaultQuest { get; set; } = new();
-        /// <summary>
-        /// Money reward configuration.
-        /// </summary>
-        public MoneyRewardConfig RewardMoney { get; set; } = new();
-        /// <summary>
-        /// Item reward configuration.
-        /// </summary>
-        public RewardItemsConfig RewardItems { get; set; } = new();
         /// <summary>
         /// Delivery quest configuration.
         /// </summary>
+        [JsonPropertyOrder(2)]
         public DeployQuestConfig DeliveryQuest { get; set; } = new();
         /// <summary>
         /// Beacon quest configuration.
         /// </summary>
+        [JsonPropertyOrder(3)]
         public DeployQuestConfig BeaconQuest { get; set; } = new();
-        /// <summary>
-        /// Quest generation type flags and allowed locations.
-        /// </summary>
-        public QuestGenerationConfig QuestGeneration { get; set; } = new();
         /// <summary>
         /// Kill quest configuration.
         /// </summary>
+        [JsonPropertyOrder(4)]
         public KillQuestConfig KillQuest { get; set; } = new();
         /// <summary>
         /// Transfer quest configuration.
         /// </summary>
+        [JsonPropertyOrder(5)]
         public TransferQuestConfig TransferQuest { get; set; } = new();
+        /// <summary>
+        /// Combo quest configuration.
+        /// </summary>
+        [JsonPropertyOrder(6)]
+        public ComboQuestConfig ComboQuest { get; set; } = new();
+        /// <summary>
+        /// Money reward configuration.
+        /// </summary>
+        [JsonPropertyOrder(7)]
+        public MoneyRewardConfig RewardMoney { get; set; } = new();
+        /// <summary>
+        /// Item reward configuration.
+        /// </summary>
+        [JsonPropertyOrder(8)]
+        public RewardItemsConfig RewardItems { get; set; } = new();
+        /// <summary>
+        /// Default quest appearance settings.
+        /// </summary>
+        [JsonPropertyOrder(9)]
+        public DefaultQuestConfig DefaultQuest { get; set; } = new();
         /// <summary>
         /// Trader standing reward configuration.
         /// </summary>
+        [JsonPropertyOrder(10)]
         public TraderStandingRewardConfig RewardTraderStanding { get; set; } = new();
         /// <summary>
         /// Experience reward range configuration.
         /// </summary>
+        [JsonPropertyOrder(11)]
         public ExperienceRange ExperienceRewardRange { get; set; } = new();
         /// <summary>
         /// Skill reward configuration.
         /// </summary>
+        [JsonPropertyOrder(12)]
         public SkillReward RewardSkills { get; set; } = new();
         /// <summary>
-        /// Combo quest configuration.
+        /// List of allowed trader IDs for quest assignment.
         /// </summary>
-        public ComboQuestConfig ComboQuest { get; set; } = new();
+        [JsonPropertyOrder(13)]
+        public List<string> TraderIds { get; set; } = new();
     }
 }

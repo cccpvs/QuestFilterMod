@@ -204,7 +204,7 @@
                 <MudStack Row AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4">
                     <MudText Typo="Typo.h6">
                         <MudIcon Icon="@Icons.Material.Filled.Casino" Class="mr-2" />
-                        Random Quests
+Random Basic Quests
                     </MudText>
                     <MudSwitch T="bool" @bind-Value="_config.GenerateRandomQuests.Enable" Color="Color.Primary" Label="Enable Random Generation" />
                 </MudStack>
@@ -222,60 +222,60 @@
 
                     <MudGrid>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.Any"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.Any"
                                              Label="Any" Variant="Variant.Outlined" Dense="true"
                                              Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.Bigmap"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.Bigmap"
                                              Label="Bigmap" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.Factory4Day"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.Factory4Day"
                                              Label="Factory 4 Day" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.Factory4Night"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.Factory4Night"
                                              Label="Factory 4 Night" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.Interchange"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.Interchange"
                                              Label="Interchange" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.Laboratory"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.Laboratory"
                                              Label="Laboratory" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.Lighthouse"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.Lighthouse"
                                              Label="Lighthouse" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.RezervBase"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.RezervBase"
                                              Label="Rezerv Base" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.Sandbox"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.Sandbox"
                                              Label="Sandbox" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.SandboxHigh"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.SandboxHigh"
                                              Label="Sandbox High" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.Shoreline"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.Shoreline"
                                              Label="Shoreline" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.TarkovStreets"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.TarkovStreets"
                                              Label="Tarkov Streets" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.Woods"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.Woods"
                                              Label="Woods" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                         <MudItem xs="12" md="6" lg="4">
-                            <MudNumericField @bind-Value="_config.RandomQuests.Location.Labyrinth"
+                            <MudNumericField @bind-Value="_config.RandomBasic.Location.Labyrinth"
                                              Label="Labyrinth" Variant="Variant.Outlined" Dense="true" Min="0" Max="999" />
                         </MudItem>
                     </MudGrid>
@@ -735,26 +735,26 @@
             TargetTraderIds = [],
             QuestTypes = [ "Completion", "Discover", "Elimination", "Experience", "Exploration", "Loyalty", "Merchant", "Multi", "PickUp", "Skill", "Standing", "WeaponAssembly" ],
             RemoveFinishConditionTypes = [],
-            RandomQuests = new(),
+            RandomBasic = new(),
             GenerateRandomQuests = new() { Enable = false, Count = 5 },
             LinkedQuest = new() { Enable = false, StartQuest = [2, 4], QuestFinish = [1, 2] },
             ModifyBaseQuest = new() { Enabled = false, Type = [ "Exploration", "Delivery", "Beacon", "Kills", "Transfer" ], CountCond = [1, 3] },
             SkipQuest = new()
         };
 
-        _config.RandomQuests.Location.Any = 0;
-        _config.RandomQuests.Location.Bigmap = 0;
-        _config.RandomQuests.Location.Factory4Day = 0;
-        _config.RandomQuests.Location.Factory4Night = 0;
-        _config.RandomQuests.Location.Interchange = 0;
-        _config.RandomQuests.Location.Laboratory = 0;
-        _config.RandomQuests.Location.Lighthouse = 0;
-        _config.RandomQuests.Location.RezervBase = 0;
-        _config.RandomQuests.Location.Sandbox = 0;
-        _config.RandomQuests.Location.SandboxHigh = 0;
-        _config.RandomQuests.Location.Shoreline = 0;
-        _config.RandomQuests.Location.TarkovStreets = 0;
-        _config.RandomQuests.Location.Woods = 0;
-        _config.RandomQuests.Location.Labyrinth = 0;
+        _config.RandomBasic.Location.Any = 0;
+        _config.RandomBasic.Location.Bigmap = 0;
+        _config.RandomBasic.Location.Factory4Day = 0;
+        _config.RandomBasic.Location.Factory4Night = 0;
+        _config.RandomBasic.Location.Interchange = 0;
+        _config.RandomBasic.Location.Laboratory = 0;
+        _config.RandomBasic.Location.Lighthouse = 0;
+        _config.RandomBasic.Location.RezervBase = 0;
+        _config.RandomBasic.Location.Sandbox = 0;
+        _config.RandomBasic.Location.SandboxHigh = 0;
+        _config.RandomBasic.Location.Shoreline = 0;
+        _config.RandomBasic.Location.TarkovStreets = 0;
+        _config.RandomBasic.Location.Woods = 0;
+        _config.RandomBasic.Location.Labyrinth = 0;
     }
 }

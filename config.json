@@ -27,7 +27,7 @@
     "enable": false,
     "count": 10
   },
-  "RandomQuests": {
+  "RandomBasic": {
     "count": 0,
     "location": {
       "any": 0,
